@@ -1,0 +1,112 @@
+spring:
+  application:
+    name: devforge-orchestrator
+  datasource:
+    url: ${DEVFORGE_DB_URL:jdbc:postgresql://localhost:5432/devforge}
+    username: ${DEVFORGE_DB_USER:devforge}
+    password: ${DEVFORGE_DB_PASSWORD:root}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      pool-name: devforge-hikari
+      maximum-pool-size: ${DEVFORGE_DB_POOL_MAX:10}
+      minimum-idle: ${DEVFORGE_DB_POOL_MIN_IDLE:2}
+      connection-timeout: ${DEVFORGE_DB_CONN_TIMEOUT_MS:30000}
+      idle-timeout: ${DEVFORGE_DB_IDLE_TIMEOUT_MS:600000}
+      max-lifetime: ${DEVFORGE_DB_MAX_LIFETIME_MS:1800000}
+      connection-test-query: SELECT 1
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    user: ${DEVFORGE_FLYWAY_USER:${DEVFORGE_DB_USER:devforge}}
+    password: ${DEVFORGE_FLYWAY_PASSWORD:${DEVFORGE_DB_PASSWORD:root}}
+  servlet:
+    multipart:
+      max-file-size: 105MB
+      max-request-size: 105MB
+  autoconfigure:
+    exclude:
+      - org.springframework.ai.model.openai.autoconfigure.OpenAiChatAutoConfiguration
+      - org.springframework.ai.model.openai.autoconfigure.OpenAiEmbeddingAutoConfiguration
+      - org.springframework.ai.model.openai.autoconfigure.OpenAiImageAutoConfiguration
+      - org.springframework.ai.model.openai.autoconfigure.OpenAiAudioSpeechAutoConfiguration
+      - org.springframework.ai.model.openai.autoconfigure.OpenAiAudioTranscriptionAutoConfiguration
+      - org.springframework.ai.model.openai.autoconfigure.OpenAiModerationAutoConfiguration
+
+server:
+  port: ${SERVER_PORT:8080}
+  forward-headers-strategy: native
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when_authorized
+      probes:
+        enabled: true
+  health:
+    db:
+      enabled: true
+
+devforge:
+  security:
+    jwt-secret: ${DEVFORGE_JWT_SECRET:${JWT_SECRET:devforge-local-development-jwt-secret-key-change-in-prod-2026!}}
+    jwt-expiration-seconds: ${DEVFORGE_JWT_TTL_SECONDS:28800}
+    admin-username: ${DEVFORGE_ADMIN_USER:admin}
+    admin-password: ${DEVFORGE_ADMIN_PASSWORD:admin123!}
+    author-username: ${DEVFORGE_AUTHOR_USER:author}
+    author-password: ${DEVFORGE_AUTHOR_PASSWORD:author123!}
+    sync-seed-passwords: ${DEVFORGE_SYNC_SEED_PASSWORDS:false}
+    cookie-secure: ${DEVFORGE_COOKIE_SECURE:false}
+    cors-allowed-origins: ${DEVFORGE_CORS_ALLOWED_ORIGINS:http://localhost:*,http://127.0.0.1:*}
+  storage:
+    root-dir: ${DEVFORGE_STORAGE_DIR:./data/artifacts}
+    workspaces-dir: ${DEVFORGE_WORKSPACES_DIR:./data/workspaces}
+    maven-cache-dir: ${DEVFORGE_MAVEN_CACHE_DIR:}
+    docker-workspaces-volume: ${DEVFORGE_DOCKER_WORKSPACES_VOLUME:}
+    docker-maven-cache-volume: ${DEVFORGE_DOCKER_M2_VOLUME:}
+  git:
+    allow-local-fixtures: ${DEVFORGE_ALLOW_LOCAL_FIXTURES:true}
+    fixtures-root: ${DEVFORGE_FIXTURES_ROOT:../fixtures}
+    github-token: ${GITHUB_TOKEN:}
+    credential-hosts: ${DEVFORGE_GIT_CREDENTIAL_HOSTS:github.com,api.github.com}
+    clone-timeout-seconds: ${DEVFORGE_GIT_CLONE_TIMEOUT_SECONDS:60}
+    max-repo-size-bytes: 209715200
+    max-zip-size-bytes: 104857600
+  sandbox:
+    mode: ${DEVFORGE_SANDBOX_MODE:process} # docker | process (docker enforced in compose/prod)
+    java-image: ${DEVFORGE_JAVA_SANDBOX_IMAGE:devforge-sandbox-java21:1.0.0}
+    python-image: ${DEVFORGE_PYTHON_SANDBOX_IMAGE:devforge-sandbox-python312:1.0.0}
+    timeout-seconds: ${DEVFORGE_SANDBOX_TIMEOUT_SECONDS:600}
+    cpu-limit: "2"
+    memory-limit: "4g"
+    pids-limit: 256
+    maven-executable: ${DEVFORGE_MAVEN_BIN:}
+    byte-buddy-agent-jar: ${DEVFORGE_BYTEBUDDY_AGENT:}
+    enforce-workspace-confinement: ${DEVFORGE_ENFORCE_WORKSPACE_CONFINEMENT:true}
+    runtime: ${DEVFORGE_SANDBOX_RUNTIME:}
+    allow-build-network: ${DEVFORGE_SANDBOX_ALLOW_BUILD_NETWORK:true}
+  python-worker:
+    base-url: ${DEVFORGE_PYTHON_WORKER_URL:http://localhost:8090}
+    timeout-seconds: ${DEVFORGE_PYTHON_WORKER_TIMEOUT_SECONDS:60}
+    shared-secret: ${DEVFORGE_WORKER_SECRET:${DEVFORGE_WORKER_TOKEN:}}
+  ai:
+    provider: ${AI_PROVIDER:${DEVFORGE_LLM_PROVIDER:xai}} # xai | gemini | mock
+    allowed-providers: ${DEVFORGE_ALLOWED_PROVIDERS:xai,gemini,mock}
+    model: ${XAI_MODEL:${DEVFORGE_LLM_MODEL:}}
+    xai-model: ${XAI_MODEL:}
+    xai-api-key: ${XAI_API_KEY:}
+    xai-base-url: ${XAI_BASE_URL:https://api.x.ai/v1}
+    gemini-api-key: ${GEMINI_API_KEY:}
+    gemini-base-url: ${DEVFORGE_GEMINI_BASE_URL:https://generativelanguage.googleapis.com}
+    timeout-seconds: ${DEVFORGE_LLM_TIMEOUT_SECONDS:60}
+    temperature: 0.1
+    max-context-chars: 16000
+    default-budget-cap-usd: 5.00
+    max-retries: 3

@@ -1,0 +1,91 @@
+name: DevForge CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  orchestrator:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Build, verify, generate JaCoCo report and CycloneDX SBOM
+        working-directory: orchestrator
+        run: mvn -B verify jacoco:report cyclonedx:makeAggregateBom
+      - name: Upload backend SBOM artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-cyclonedx-sbom
+          path: orchestrator/target/bom.json
+
+  python-worker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install and test python-worker with coverage
+        working-directory: python-worker
+        run: |
+          pip install -e . bandit pip-audit
+          coverage run -m pytest -v
+          coverage report --fail-under=70
+      - name: Python SAST and dependency vulnerability scan
+        working-directory: python-worker
+        run: |
+          bandit -r app -ll
+          pip-audit -r pyproject.toml || pip-audit
+
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Typecheck, test, build, audit, and SBOM
+        working-directory: frontend
+        run: |
+          npm ci
+          npm test
+          npx tsc --noEmit
+          npm run build
+          npm audit --audit-level=high
+          npx @cyclonedx/cyclonedx-npm --output-file frontend-sbom.cdx.json
+
+  security-gates:
+    runs-on: ubuntu-latest
+    needs: [orchestrator, python-worker, frontend]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Secret scan (Gitleaks)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: SAST scan (Semgrep)
+        uses: returntocorp/semgrep-action@v1
+        with:
+          config: >-
+            p/owasp-top-ten
+            p/java
+            p/python
+            p/typescript
+      - name: Build Docker images & Trivy vulnerability scan
+        run: |
+          docker compose build
+          curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sh -s -- -b /usr/local/bin
+          trivy fs --exit-code 1 --severity HIGH,CRITICAL --ignore-unfixed .
+          trivy image --exit-code 1 --severity CRITICAL --ignore-unfixed devforgeai-orchestrator:latest
+          trivy image --exit-code 1 --severity CRITICAL --ignore-unfixed devforgeai-python-worker:latest
+          trivy image --exit-code 1 --severity CRITICAL --ignore-unfixed devforgeai-frontend:latest
+          trivy image --exit-code 1 --severity CRITICAL --ignore-unfixed devforgeai-docker-proxy:latest

@@ -1,0 +1,238 @@
+openapi: 3.1.0
+info:
+  title: DevForge Platform API
+  version: 1.0.0
+  description: REST API for the DevForge Repository-to-Challenge Platform (Orchestrator & Python Worker Contract).
+servers:
+  - url: http://localhost:8080
+    description: Local / Docker Compose Orchestrator
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    LoginRequest:
+      type: object
+      required: [username, password]
+      properties:
+        username: { type: string }
+        password: { type: string }
+    LoginResponse:
+      type: object
+      properties:
+        token: { type: string }
+        username: { type: string }
+        role: { type: string, enum: [ADMIN, AUTHOR] }
+    IngestGitRequest:
+      type: object
+      required: [sourceUrl]
+      properties:
+        sourceUrl: { type: string }
+        branch: { type: string }
+        commitHash: { type: string }
+    RunRequest:
+      type: object
+      properties:
+        taskCount: { type: integer, minimum: 1, maximum: 20, default: 4 }
+        taskTypes:
+          type: array
+          items: { type: string, enum: [FEATURE, BUG_FIX, CODE_IMPROVEMENT] }
+        difficultyMix:
+          type: object
+          additionalProperties: { type: integer }
+        budgetCapUsd: { type: number, minimum: 0.05, default: 5.0 }
+        maxRepairAttempts: { type: integer, minimum: 1, maximum: 5, default: 3 }
+        mutationThreshold: { type: number, minimum: 0, maximum: 100, default: 70.0 }
+        similarityThreshold: { type: number, minimum: 0.1, maximum: 1.0, default: 0.80 }
+        requireHumanReview: { type: boolean, default: false }
+security:
+  - bearerAuth: []
+paths:
+  /api/v1/auth/login:
+    post:
+      security: []
+      summary: Authenticate user and issue JWT
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/LoginRequest' }
+      responses:
+        '200':
+          description: Authenticated
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/LoginResponse' }
+        '401': { description: Invalid credentials }
+  /api/v1/repositories:
+    get:
+      summary: List ingested repositories
+      responses:
+        '200': { description: Repository list }
+  /api/v1/repositories/ingest/git:
+    post:
+      summary: Ingest repository from Git URL
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/IngestGitRequest' }
+      responses:
+        '201': { description: Repository ingested }
+        '400': { description: Invalid or unsuitable repository }
+  /api/v1/repositories/ingest/zip:
+    post:
+      summary: Ingest repository from ZIP upload (<=100 MB)
+      responses:
+        '201': { description: Repository ingested }
+  /api/v1/repositories/{id}:
+    get:
+      summary: Get repository details, code map, and baseline results
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200': { description: Repository detail }
+    delete:
+      summary: Delete repository and all derived data (ADMIN only)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '204': { description: Deleted }
+  /api/v1/repositories/{id}/analyze:
+    post:
+      summary: Analyze repository code map and run sandbox baseline tests
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200': { description: Analysis report }
+  /api/v1/repositories/{id}/runs:
+    post:
+      summary: Start end-to-end challenge generation pipeline run
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/RunRequest' }
+      responses:
+        '202': { description: Run accepted / started }
+  /api/v1/runs:
+    get:
+      summary: List pipeline runs
+      responses:
+        '200': { description: Run list }
+  /api/v1/runs/{id}:
+    get:
+      summary: Get pipeline run status, step progress, logs, and similarity matrix
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200': { description: Run detail }
+  /api/v1/runs/{id}/resume:
+    post:
+      summary: Resume failed or interrupted run from last completed step
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200': { description: Resumed }
+  /api/v1/tasks:
+    get:
+      summary: List challenge tasks with optional filters (state, type, difficulty, runId)
+      responses:
+        '200': { description: Task list }
+  /api/v1/tasks/{id}:
+    get:
+      summary: Get task detail (spec, patch diff, public/hidden tests, validation report, similarity)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200': { description: Task detail }
+  /api/v1/tasks/{id}/approve:
+    post:
+      summary: Approve or reject task awaiting human review (AI-006)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200': { description: Updated task }
+  /api/v1/tasks/{id}/publish:
+    post:
+      summary: Publish validated task as self-contained challenge package (FR-045 enforced)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200': { description: Published package metadata }
+        '409': { description: Validation gates not satisfied }
+  /api/v1/tasks/{id}/reproduce:
+    post:
+      summary: Reproduce validation from stored package artifacts (FR-052)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200': { description: Reproduction report }
+  /api/v1/tasks/{id}/export/full:
+    get:
+      summary: Download full challenge package zip
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200': { description: Zip archive }
+  /api/v1/tasks/{id}/export/public:
+    get:
+      summary: Download public-only solver zip (no hidden tests or reference patch)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200': { description: Public zip archive }
+  /api/v1/benchmarks:
+    get:
+      summary: List benchmark suites
+      responses:
+        '200': { description: Benchmark suites }
+    post:
+      summary: Run N-repeat or cross-repo benchmark suite
+      responses:
+        '202': { description: Benchmark started }
+  /api/v1/metrics:
+    get:
+      summary: Aggregate platform metrics computed from stored runs
+      responses:
+        '200': { description: Aggregate metrics }

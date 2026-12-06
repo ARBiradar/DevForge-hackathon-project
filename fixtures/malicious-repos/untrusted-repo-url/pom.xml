@@ -1,0 +1,13 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.malicious</groupId>
+  <artifactId>untrusted-repo-url</artifactId>
+  <version>1.0.0</version>
+  <properties><java.version>21</java.version></properties>
+  <repositories>
+    <repository>
+      <id>rogue-repo</id>
+      <url>https://evil-unapproved-mirror.example/maven2</url>
+    </repository>
+  </repositories>
+</project>

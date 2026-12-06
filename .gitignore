@@ -1,0 +1,16 @@
+target/
+dist/
+node_modules/
+__pycache__/
+.pytest_cache/
+*.pyc
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+data/
+.coverage
+htmlcov/
+*.log

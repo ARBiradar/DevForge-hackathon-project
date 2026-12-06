@@ -1,0 +1,971 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R 24 0 R] /Count 10 >>
+endobj
+5 0 obj
+<< /Length 6828 >>
+stream
+q 0.06 0.11 0.20 rg 42.0 772.0 511.0 26.0 re f Q
+BT /F2 14 Tf 1 1 1 rg 1 0 0 1 50.0 780.0 Tm (DevForge AI - Enterprise Security Audit Report) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.23 rg 1 0 0 1 46.0 747.0 Tm (Assessment Date: 2026-12-05) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.23 rg 1 0 0 1 46.0 734.0 Tm (Target: DevForge AI \(D:\\DevForge AI\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.23 rg 1 0 0 1 46.0 721.0 Tm (Prepared By: Autonomous Security Assessment Team) Tj ET
+q 0.8 w 0.78 0.82 0.87 RG 46.0 710.0 m 549.0 710.0 l S Q
+BT /F2 12 Tf 0.02 0.35 0.58 rg 1 0 0 1 46.0 681.0 Tm (A. Executive Summary) Tj ET
+q 0.9 w 0.02 0.45 0.72 RG 46.0 677.0 m 549.0 677.0 l S Q
+BT /F2 10.5 Tf 0.10 0.16 0.28 rg 1 0 0 1 46.0 652.0 Tm (Project Overview) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.23 rg 1 0 0 1 46.0 636.0 Tm (DevForge AI is an autonomous software-engineering benchmark generation platform composed of) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.23 rg 1 0 0 1 46.0 623.0 Tm (a Java 21 / Spring Boot 3.4.2 orchestrator \(orchestrator/\), a React 18 / TypeScript) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.23 rg 1 0 0 1 46.0 610.0 Tm (dashboard served by Nginx \(frontend/\), a Python 3.12 / FastAPI analysis and mutation worker) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.23 rg 1 0 0 1 46.0 597.0 Tm (\(python-worker/\), PostgreSQL persistence \(postgres:16.4-alpine in Docker on port 5433 and) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.23 rg 1 0 0 1 46.0 584.0 Tm (host Windows PostgreSQL 18.7 on port 5432\), external LLM integrations \(Mock, Gemini,) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.23 rg 1 0 0 1 46.0 571.0 Tm (OpenAI-compatible\), and hardened ephemeral Docker sandboxes \(devforge-sandbox-java21:1.0.0,) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.23 rg 1 0 0 1 46.0 558.0 Tm (devforge-sandbox-python312:1.0.0\).) Tj ET
+BT /F2 10.5 Tf 0.10 0.16 0.28 rg 1 0 0 1 46.0 537.0 Tm (Assessment Scope & Date) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 521.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 521.0 Tm (Date: 2026-12-05) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 508.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 508.5 Tm (Permitted Targets: Local source code, Docker Compose stack \(3000, 8080, 8090, 5433\),) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 496.0 Tm (Windows PostgreSQL 18.7 \(5432\), sandbox images, and local test fixtures. No external) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 483.5 Tm (third-party targets were scanned or attacked.) Tj ET
+BT /F2 10.5 Tf 0.10 0.16 0.28 rg 1 0 0 1 46.0 463.0 Tm (Overall Security Posture & Highest-Risk Weaknesses) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.23 rg 1 0 0 1 46.0 447.0 Tm (The platform's baseline architecture includes strong defensive engineering around untrusted) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.23 rg 1 0 0 1 46.0 434.0 Tm (test execution \(--network=none, --read-only, --cap-drop=ALL, --no-new-privileges,) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.23 rg 1 0 0 1 46.0 421.0 Tm (10001:10001 non-root execution, volume-subpath container isolation\) and zero real secrets) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.23 rg 1 0 0 1 46.0 408.0 Tm (committed in tracked files.) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.23 rg 1 0 0 1 46.0 391.0 Tm (However, manual code inspection and non-destructive live verification identified 14 findings) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.23 rg 1 0 0 1 46.0 378.0 Tm (\(1 Critical, 5 High, 6 Medium, 1 Low, 1 Informational\):) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 365.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 365.0 Tm (Critical: Unauthenticated python-worker HTTP API \(0.0.0.0:8090\) allowed arbitrary) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 352.5 Tm (pytest execution inside the worker container across all shared workspaces) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 340.0 Tm (\(DF-SEC-001 - Fixed & Verified\).) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 327.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 327.5 Tm (High: Raw /var/run/docker.sock mount in root-owned orchestrator \(DF-SEC-002 - Open) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 315.0 Tm (Architectural Risk\); AUTHOR privilege escalation on task approval and benchmarks) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 302.5 Tm (\(DF-SEC-003 - Fixed & Verified\); active JWTs continuing to work for disabled users) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 290.0 Tm (\(DF-SEC-004 - Fixed & Verified\); SSRF/Maven build policy gaps \(DF-SEC-005 - Fixed &) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 277.5 Tm (Verified\); and symlink escape gaps during workspace/file writes and exports) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 265.0 Tm (\(DF-SEC-006 - Fixed & Verified\).) Tj ET
+BT /F2 10.5 Tf 0.10 0.16 0.28 rg 1 0 0 1 46.0 244.5 Tm (Overall Risk Rating) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 228.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 228.5 Tm (Pre-Remediation: High / Critical) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 216.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 216.0 Tm (Post-Remediation \(Current State\): Medium \(safe controls implemented and verified) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 203.5 Tm (across service authentication, RBAC, JWT validation, SSRF, symlinks, headers, and) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 191.0 Tm (login rate-limiting; residual architectural items remain prior to production\).) Tj ET
+q 0.8 w 0.78 0.82 0.87 RG 46.0 180.5 m 549.0 180.5 l S Q
+BT /F2 12 Tf 0.02 0.35 0.58 rg 1 0 0 1 46.0 151.5 Tm (B. Application Architecture and Attack Surface) Tj ET
+q 0.9 w 0.02 0.45 0.72 RG 46.0 147.5 m 549.0 147.5 l S Q
+BT /F1 9.5 Tf 0.12 0.16 0.23 rg 1 0 0 1 46.0 126.5 Tm (Full module, endpoint, trust-boundary, and environment inventories are documented in) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.23 rg 1 0 0 1 46.0 113.5 Tm (ATTACK_SURFACE_INVENTORY.md.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 96.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 96.5 Tm (Components Assessed:) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 84.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 84.0 Tm (orchestrator/ \(81 Java main classes across api, security, config, ingestion, ai,) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 71.5 Tm (pipeline, adapter, sandbox, cli, domain, repository; Flyway V1__init_schema.sql;) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 59.0 Tm (Spring configs & 4 prompt templates\).) Tj ET
+BT /F1 7.5 Tf 0.45 0.50 0.58 rg 1 0 0 1 46 812.0 Tm (DevForge AI Enterprise Security Audit Report - 2026-12-05) Tj ET
+q 0.5 w 0.85 0.88 0.92 RG 46 34 m 549 34 l S Q
+BT /F1 8 Tf 0.45 0.50 0.58 rg 1 0 0 1 484.0 22 Tm (Page 1 of 10) Tj ET
+BT /F1 8 Tf 0.45 0.50 0.58 rg 1 0 0 1 46 22 Tm (CONFIDENTIAL - Internal Security Assessment) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 9643 >>
+stream
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 781.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 781.0 Tm (frontend/ \(React SPA, api.ts, nginx.conf, vite.config.ts, Dockerfile, package.json\).) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 768.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 768.5 Tm (python-worker/ \(FastAPI app, AST analyzer, pytest/mutation runner, Dockerfile,) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 756.0 Tm (pyproject.toml\).) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 743.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 743.5 Tm (sandbox/ & docker-compose.yml \(postgres, python-worker, orchestrator, frontend, 4) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 731.0 Tm (named volumes\).) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 718.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 718.5 Tm (Primary Trust Boundaries & Sensitive Data Flows:) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 706.0 Tm (1.) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 706.0 Tm (HTTP clients \(:3000 Nginx / :8080 API\) -> JwtAuthFilter -> Controllers) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 693.5 Tm (\(ADMIN/AUTHOR\).) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 681.0 Tm (2.) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 681.0 Tm (orchestrator -> PostgreSQL \(app_users, audit_events, hidden tests, solution) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 668.5 Tm (patches\).) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 656.0 Tm (3.) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 656.0 Tm (orchestrator -> python-worker \(http://python-worker:8090, sharing) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 643.5 Tm (devforge_workspaces\).) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 631.0 Tm (4.) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 631.0 Tm (orchestrator -> /var/run/docker.sock -> ephemeral sandbox containers) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 618.5 Tm (\(devforge-sandbox-*\).) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 606.0 Tm (5.) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 606.0 Tm (orchestrator -> external Git HTTPS \(JGit\) & LLM HTTPS endpoints \(Gemini,) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 593.5 Tm (OpenAI/xAI\).) Tj ET
+q 0.8 w 0.78 0.82 0.87 RG 46.0 583.0 m 549.0 583.0 l S Q
+BT /F2 12 Tf 0.02 0.35 0.58 rg 1 0 0 1 46.0 554.0 Tm (C. Security Testing Methodology) Tj ET
+q 0.9 w 0.02 0.45 0.72 RG 46.0 550.0 m 549.0 550.0 l S Q
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 529.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 529.0 Tm (Standards: OWASP Top 10 \(2021\), OWASP API Security Top 10 \(2023\), OWASP ASVS 5.0.0,) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 516.5 Tm (OWASP LLM Top 10, CWE, CVSS 4.0.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 504.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 504.0 Tm (Tools Executed: Manual code audit, Maven 3.9.9 \(dependency:list, JUnit 5 + Spring) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 491.5 Tm (MockMvc suites\), Docker 29.10.1 / Compose v5.8.1, pytest, npm audit / vitest / tsc,) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 479.0 Tm (psql.exe, and redacted repo regex scanning.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 466.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 466.5 Tm (Tool Limitations: semgrep, trivy, gitleaks, bandit, pip-audit, checkov,) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 454.0 Tm (sonar-scanner, and OWASP ZAP were not installed on the host and therefore were not) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 441.5 Tm (executed. JaCoCo was skipped \(-Djacoco.skip=true\) due to JDK 25 host) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 429.0 Tm (incompatibility, and EndToEndCrossRepoEvidenceTest was excluded from the targeted) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 416.5 Tm (Maven runs due to >3-minute nested Maven subprocess execution time in the sandbox.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 404.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 404.0 Tm (Validation Approach: Every issue was inspected directly in source files and) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 391.5 Tm (validated via non-destructive HTTP probes, unit/MockMvc regression tests, and) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 379.0 Tm (isolated E2E Docker Compose checks.) Tj ET
+q 0.8 w 0.78 0.82 0.87 RG 46.0 368.5 m 549.0 368.5 l S Q
+BT /F2 12 Tf 0.02 0.35 0.58 rg 1 0 0 1 46.0 339.5 Tm (D. Vulnerability Summary) Tj ET
+q 0.9 w 0.02 0.45 0.72 RG 46.0 335.5 m 549.0 335.5 l S Q
+q 0.08 0.14 0.24 rg 46.0 307.5 503.0 16.0 re f Q
+q 0.4 w 0.82 0.85 0.90 RG 46.0 307.5 m 549.0 307.5 l S Q
+BT /F2 7.8 Tf 1 1 1 rg 1 0 0 1 49.0 313.5 Tm (ID) Tj ET
+BT /F2 7.8 Tf 1 1 1 rg 1 0 0 1 149.6 313.5 Tm (Vulnerability) Tj ET
+BT /F2 7.8 Tf 1 1 1 rg 1 0 0 1 250.2 313.5 Tm (Component) Tj ET
+BT /F2 7.8 Tf 1 1 1 rg 1 0 0 1 350.8 313.5 Tm (Severity) Tj ET
+BT /F2 7.8 Tf 1 1 1 rg 1 0 0 1 451.4 313.5 Tm (Evidence Status) Tj ET
+q 1 1 1 rg 46.0 261.5 503.0 46.0 re f Q
+q 0.4 w 0.82 0.85 0.90 RG 46.0 261.5 m 549.0 261.5 l S Q
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 49.0 297.5 Tm (DF-SEC-001) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 149.6 297.5 Tm (Unauthenticated) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 149.6 287.5 Tm (Python Worker API) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 149.6 277.5 Tm (\(0.0.0.0:8090\) & .py) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 149.6 267.5 Tm (Symlink Read) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 250.2 297.5 Tm (Python Worker /) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 250.2 287.5 Tm (Compose) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 350.8 297.5 Tm (Critical) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 451.4 297.5 Tm (Confirmed \(Fixed &) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 451.4 287.5 Tm (Retested\)) Tj ET
+q 0.96 0.97 0.99 rg 46.0 215.5 503.0 46.0 re f Q
+q 0.4 w 0.82 0.85 0.90 RG 46.0 215.5 m 549.0 215.5 l S Q
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 49.0 251.5 Tm (DF-SEC-002) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 149.6 251.5 Tm (Direct) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 149.6 241.5 Tm (/var/run/docker.sock) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 149.6 231.5 Tm (Mount in root-Owned) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 149.6 221.5 Tm (Orchestrator) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 250.2 251.5 Tm (Docker / Orchestrator) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 350.8 251.5 Tm (High) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 451.4 251.5 Tm (Confirmed \(Open) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 451.4 241.5 Tm (Architectural\)) Tj ET
+q 1 1 1 rg 46.0 169.5 503.0 46.0 re f Q
+q 0.4 w 0.82 0.85 0.90 RG 46.0 169.5 m 549.0 169.5 l S Q
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 49.0 205.5 Tm (DF-SEC-003) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 149.6 205.5 Tm (Vertical Privilege) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 149.6 195.5 Tm (Escalation \(AUTHOR) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 149.6 185.5 Tm (Approving Tasks &) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 149.6 175.5 Tm (Benchmarks\)) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 250.2 205.5 Tm (Spring Security / UI) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 350.8 205.5 Tm (High) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 451.4 205.5 Tm (Confirmed \(Fixed &) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 451.4 195.5 Tm (Retested\)) Tj ET
+q 0.96 0.97 0.99 rg 46.0 133.5 503.0 36.0 re f Q
+q 0.4 w 0.82 0.85 0.90 RG 46.0 133.5 m 549.0 133.5 l S Q
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 49.0 159.5 Tm (DF-SEC-004) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 149.6 159.5 Tm (Disabled Users') Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 149.6 149.5 Tm (Active JWTs Accepted) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 149.6 139.5 Tm (Until Expiration) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 250.2 159.5 Tm (Auth / JwtAuthFilter) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 350.8 159.5 Tm (High) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 451.4 159.5 Tm (Confirmed \(Fixed &) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 451.4 149.5 Tm (Retested\)) Tj ET
+q 1 1 1 rg 46.0 77.5 503.0 56.0 re f Q
+q 0.4 w 0.82 0.85 0.90 RG 46.0 77.5 m 549.0 77.5 l S Q
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 49.0 123.5 Tm (DF-SEC-005) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 149.6 123.5 Tm (SSRF) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 149.6 113.5 Tm (\(GitUrlValidator\) &) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 149.6 103.5 Tm (Maven Policy) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 149.6 93.5 Tm (\(.mvn/maven.config,) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 149.6 83.5 Tm (Repo URLs\) Gaps) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 250.2 123.5 Tm (Ingestion / Git /) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 250.2 113.5 Tm (Maven) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 350.8 123.5 Tm (High) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 451.4 123.5 Tm (Confirmed \(Fixed &) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 451.4 113.5 Tm (Retested\)) Tj ET
+BT /F1 7.5 Tf 0.45 0.50 0.58 rg 1 0 0 1 46 812.0 Tm (DevForge AI Enterprise Security Audit Report - 2026-12-05) Tj ET
+q 0.5 w 0.85 0.88 0.92 RG 46 34 m 549 34 l S Q
+BT /F1 8 Tf 0.45 0.50 0.58 rg 1 0 0 1 484.0 22 Tm (Page 2 of 10) Tj ET
+BT /F1 8 Tf 0.45 0.50 0.58 rg 1 0 0 1 46 22 Tm (CONFIDENTIAL - Internal Security Assessment) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 10536 >>
+stream
+q 0.96 0.97 0.99 rg 46.0 744.0 503.0 46.0 re f Q
+q 0.4 w 0.82 0.85 0.90 RG 46.0 744.0 m 549.0 744.0 l S Q
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 49.0 780.0 Tm (DF-SEC-006) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 149.6 780.0 Tm (Symlink Escape Risk) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 149.6 770.0 Tm (in Workspace Copies,) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 149.6 760.0 Tm (AI Writes & Export) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 149.6 750.0 Tm (Downloads) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 250.2 780.0 Tm (Pipeline / Packaging) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 350.8 780.0 Tm (High) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 451.4 780.0 Tm (High-confidence) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 451.4 770.0 Tm (\(Fixed & Retested\)) Tj ET
+q 1 1 1 rg 46.0 688.0 503.0 56.0 re f Q
+q 0.4 w 0.82 0.85 0.90 RG 46.0 688.0 m 549.0 688.0 l S Q
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 49.0 734.0 Tm (DF-SEC-007) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 149.6 734.0 Tm (Missing Login) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 149.6 724.0 Tm (Brute-Force Rate) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 149.6 714.0 Tm (Limiting &) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 149.6 704.0 Tm (Authentication Audit) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 149.6 694.0 Tm (Logging) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 250.2 734.0 Tm (Authentication) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 350.8 734.0 Tm (Medium) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 451.4 734.0 Tm (Confirmed \(Fixed &) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 451.4 724.0 Tm (Retested\)) Tj ET
+q 0.96 0.97 0.99 rg 46.0 642.0 503.0 46.0 re f Q
+q 0.4 w 0.82 0.85 0.90 RG 46.0 642.0 m 549.0 642.0 l S Q
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 49.0 678.0 Tm (DF-SEC-008) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 149.6 678.0 Tm (Missing HTTP Security) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 149.6 668.0 Tm (Headers \(Nginx &) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 149.6 658.0 Tm (Spring\) & Version) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 149.6 648.0 Tm (Disclosure) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 250.2 678.0 Tm (Edge Proxy / Headers) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 350.8 678.0 Tm (Medium) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 451.4 678.0 Tm (Confirmed \(Fixed &) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 451.4 668.0 Tm (Retested\)) Tj ET
+q 1 1 1 rg 46.0 596.0 503.0 46.0 re f Q
+q 0.4 w 0.82 0.85 0.90 RG 46.0 596.0 m 549.0 596.0 l S Q
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 49.0 632.0 Tm (DF-SEC-009) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 149.6 632.0 Tm (Missing Per-User) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 149.6 622.0 Tm (Resource Ownership) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 149.6 612.0 Tm (Boundaries) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 149.6 602.0 Tm (\(created_by Absent\)) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 250.2 632.0 Tm (Data Model / API) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 350.8 632.0 Tm (Medium) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 451.4 632.0 Tm (Confirmed \(Open) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 451.4 622.0 Tm (Roadmap\)) Tj ET
+q 0.96 0.97 0.99 rg 46.0 550.0 503.0 46.0 re f Q
+q 0.4 w 0.82 0.85 0.90 RG 46.0 550.0 m 549.0 550.0 l S Q
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 49.0 586.0 Tm (DF-SEC-010) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 149.6 586.0 Tm (Unescaped JSON) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 149.6 576.0 Tm (Concatenation &) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 149.6 566.0 Tm (localClonePath) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 149.6 556.0 Tm (Disclosure) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 250.2 586.0 Tm (Packaging / API) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 350.8 586.0 Tm (Medium) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 451.4 586.0 Tm (Confirmed \(Partially) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 451.4 576.0 Tm (Fixed\)) Tj ET
+q 1 1 1 rg 46.0 504.0 503.0 46.0 re f Q
+q 0.4 w 0.82 0.85 0.90 RG 46.0 504.0 m 549.0 504.0 l S Q
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 49.0 540.0 Tm (DF-SEC-011) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 149.6 540.0 Tm (Over-Broad DB Grants) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 149.6 530.0 Tm (on audit_events,) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 149.6 520.0 Tm (Plaintext Local HTTP) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 149.6 510.0 Tm (& localStorage JWT) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 250.2 540.0 Tm (DB / Transport / SPA) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 350.8 540.0 Tm (Medium) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 451.4 540.0 Tm (Confirmed \(Open) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 451.4 530.0 Tm (Roadmap\)) Tj ET
+q 0.96 0.97 0.99 rg 46.0 458.0 503.0 46.0 re f Q
+q 0.4 w 0.82 0.85 0.90 RG 46.0 458.0 m 549.0 458.0 l S Q
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 49.0 494.0 Tm (DF-SEC-012) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 149.6 494.0 Tm (Narrow 4-Phrase) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 149.6 484.0 Tm (Prompt Sanitization &) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 149.6 474.0 Tm (Unescaped Tag) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 149.6 464.0 Tm (Attribute) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 250.2 494.0 Tm (AI Gateway / Prompt) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 350.8 494.0 Tm (Medium) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 451.4 494.0 Tm (Confirmed \(Fixed &) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 451.4 484.0 Tm (Retested\)) Tj ET
+q 1 1 1 rg 46.0 402.0 503.0 56.0 re f Q
+q 0.4 w 0.82 0.85 0.90 RG 46.0 402.0 m 549.0 402.0 l S Q
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 49.0 448.0 Tm (DF-SEC-013) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 149.6 448.0 Tm (6 npm audit) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 149.6 438.0 Tm (Advisories in) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 149.6 428.0 Tm (Frontend) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 149.6 418.0 Tm (devDependencies \(0) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 149.6 408.0 Tm (Prod CVEs\)) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 250.2 448.0 Tm (Frontend Tooling) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 350.8 448.0 Tm (Low) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 451.4 448.0 Tm (Confirmed \(Open) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 451.4 438.0 Tm (Roadmap\)) Tj ET
+q 0.96 0.97 0.99 rg 46.0 346.0 503.0 56.0 re f Q
+q 0.4 w 0.82 0.85 0.90 RG 46.0 346.0 m 549.0 346.0 l S Q
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 49.0 392.0 Tm (DF-SEC-014) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 149.6 392.0 Tm (Pre-Release) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 149.6 382.0 Tm (spring-ai:1.0.0-M6 &) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 149.6 372.0 Tm (Default) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 149.6 362.0 Tm (UserDetailsService) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 149.6 352.0 Tm (Warning) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 250.2 392.0 Tm (Backend Build) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 350.8 392.0 Tm (Informational) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 451.4 392.0 Tm (Confirmed \(Open) Tj ET
+BT /F1 7.8 Tf 0.14 0.18 0.25 rg 1 0 0 1 451.4 382.0 Tm (Informational\)) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.23 rg 1 0 0 1 46.0 327.0 Tm (Counts by Severity: Critical: 1 | High: 5 | Medium: 6 | Low: 1 | Informational: 1 \(14 Total;) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.23 rg 1 0 0 1 46.0 314.0 Tm (9 fully remediated, 2 partially remediated, 3 architectural/roadmap open\).) Tj ET
+q 0.8 w 0.78 0.82 0.87 RG 46.0 303.0 m 549.0 303.0 l S Q
+BT /F2 12 Tf 0.02 0.35 0.58 rg 1 0 0 1 46.0 274.0 Tm (E. Detailed Vulnerability Findings) Tj ET
+q 0.9 w 0.02 0.45 0.72 RG 46.0 270.0 m 549.0 270.0 l S Q
+BT /F2 10.5 Tf 0.10 0.16 0.28 rg 1 0 0 1 46.0 245.0 Tm (DF-SEC-001 - Unauthenticated Python Worker API \(0.0.0.0:8090\) & .py Symlink Read) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 229.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 229.0 Tm (Description: python-worker bound 0.0.0.0:8090 with no authentication on) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 216.5 Tm (/worker/v1/*, allowing any reachable caller to invoke pytest or AST scans across) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 204.0 Tm (/data/workspaces, and analyzer.py did not block symlinked .py files pointing outside) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 191.5 Tm (the repo root.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 179.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 179.0 Tm (Affected Component / Files: python-worker/app/main.py:21-63,) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 166.5 Tm (python-worker/app/analyzer.py:8-15, docker-compose.yml:18-26,) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 154.0 Tm (PythonWorkerAdapter.java:222-234.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 141.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 141.5 Tm (Root Cause: No service-to-service secret verification, wildcard host binding) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 129.0 Tm (\(8090:8090\), and missing is_symlink\(\)/is_relative_to\(\) checks per file.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 116.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 116.5 Tm (Safe Reproduction Evidence: Pre-fix unauthenticated POST) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 104.0 Tm (http://127.0.0.1:8090/worker/v1/detect with) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 91.5 Tm ({"repo_path":"/data/workspaces/nonexistent-probe"} returned HTTP 400 from) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 79.0 Tm (_validate_path, proving handler execution without authentication.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 66.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 66.5 Tm (Attack Preconditions: Network reachability to port 8090 \(host or adjacent) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 54.0 Tm (container\).) Tj ET
+BT /F1 7.5 Tf 0.45 0.50 0.58 rg 1 0 0 1 46 812.0 Tm (DevForge AI Enterprise Security Audit Report - 2026-12-05) Tj ET
+q 0.5 w 0.85 0.88 0.92 RG 46 34 m 549 34 l S Q
+BT /F1 8 Tf 0.45 0.50 0.58 rg 1 0 0 1 484.0 22 Tm (Page 3 of 10) Tj ET
+BT /F1 8 Tf 0.45 0.50 0.58 rg 1 0 0 1 46 22 Tm (CONFIDENTIAL - Internal Security Assessment) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 9207 >>
+stream
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 781.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 781.0 Tm (Technical Impact: Arbitrary Python test execution in python-worker container;) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 768.5 Tm (cross-workspace RW access; potential local file read via symlinked .py.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 756.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 756.0 Tm (Business Impact: Compromise of benchmark workspace integrity and unauthorized) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 743.5 Tm (compute execution.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 731.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 731.0 Tm (Severity / CVSS 4.0: Critical - 9.3) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 718.5 Tm (\(CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N\)) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 706.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 706.0 Tm (CWE / OWASP: CWE-306, CWE-59 | OWASP API1:2023 / A01:2021) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 693.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 693.5 Tm (Remediation: Implemented constant-time X-DevForge-Worker-Token header verification) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 681.0 Tm (\(DEVFORGE_WORKER_SECRET\) in main.py and PythonWorkerAdapter.java, restricted Compose) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 668.5 Tm (port to 127.0.0.1:8090:8090, and added symlink/root confinement checks in) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 656.0 Tm (analyzer.py.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 643.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 643.5 Tm (Retest Result: Passed. Unauthenticated POST /worker/v1/detect now returns HTTP 401;) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 631.0 Tm (pytest worker suite passes 8/8; authenticated E2E Python analysis succeeds.) Tj ET
+BT /F2 10.5 Tf 0.10 0.16 0.28 rg 1 0 0 1 46.0 610.5 Tm (DF-SEC-002 - Direct /var/run/docker.sock Mount in root-Owned Orchestrator) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 594.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 594.5 Tm (Description: orchestrator runs as UID 0 and mounts /var/run/docker.sock directly) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 582.0 Tm (\(rw\).) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 569.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 569.5 Tm (Affected Component / Files: docker-compose.yml:75-86, orchestrator/Dockerfile:14-19.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 557.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 557.0 Tm (Root Cause: Docker-out-of-Docker architecture exposes the host Docker daemon socket) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 544.5 Tm (directly to the orchestrator process.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 532.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 532.0 Tm (Safe Reproduction Evidence: docker inspect devforgeai-orchestrator-1 verified) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 519.5 Tm (/run/host-services/docker.proxy.sock -> /var/run/docker.sock \(rw\); docker compose) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 507.0 Tm (exec orchestrator docker version returned Server=29.10.1.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 494.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 494.5 Tm (Attack Preconditions: Compromising the orchestrator JVM \(RCE in Java service or) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 482.0 Tm (transitive gadget\).) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 469.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 469.5 Tm (Technical Impact: Host container/daemon takeover if orchestrator itself is) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 457.0 Tm (compromised \(sibling sandboxes remain isolated via --cap-drop=ALL, --read-only,) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 444.5 Tm (--network=none, --user 10001:10001, and volume-subpath\).) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 432.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 432.0 Tm (Business Impact: Host infrastructure breach and secret theft in multi-tenant) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 419.5 Tm (environments.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 407.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 407.0 Tm (Severity / CVSS 4.0: High - 7.7) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 394.5 Tm (\(CVSS:4.0/AV:L/AC:L/AT:N/PR:H/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H\)) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 382.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 382.0 Tm (CWE / OWASP: CWE-250 | OWASP A05:2021) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 369.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 369.5 Tm (Remediation: Deploy a filtering Docker Socket Proxy sidecar \(allowing only container) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 357.0 Tm (lifecycle/logs without --privileged or arbitrary host bind mounts\), run orchestrator) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 344.5 Tm (as non-root, and use gVisor \(runsc\) or Kata Containers for sandbox workloads.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 332.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 332.0 Tm (Retest Result: Open \(Architectural Backlog\).) Tj ET
+BT /F2 10.5 Tf 0.10 0.16 0.28 rg 1 0 0 1 46.0 311.5 Tm (DF-SEC-003 - Vertical Privilege Escalation \(AUTHOR Approving Tasks & Launching Benchmarks\)) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 295.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 295.5 Tm (Description: AUTHOR users could call POST /api/v1/tasks/{id}/approve \(bypassing) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 283.0 Tm (independent human-review gate\) and POST /api/v1/benchmarks \(heavy multi-repo repeat) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 270.5 Tm (runs\).) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 258.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 258.0 Tm (Affected Component / Files: SecurityConfig.java:47-51, TaskController.java:84-101,) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 245.5 Tm (BenchmarkController.java:44-59, frontend/src/App.tsx:659.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 233.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 233.0 Tm (Root Cause: Only DELETE /api/v1/repositories/** enforced hasRole\("ADMIN"\).) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 220.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 220.5 Tm (Safe Reproduction Evidence: Pre-fix AUTHOR requests returned HTTP 404 on) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 208.0 Tm (/tasks/.../approve and HTTP 400 on /benchmarks from controller handlers rather than) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 195.5 Tm (403 Forbidden.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 183.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 183.0 Tm (Attack Preconditions: Authenticated AUTHOR account.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 170.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 170.5 Tm (Technical Impact: Self-approval bypass of AI-006 review checkpoint and compute/LLM) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 158.0 Tm (spend amplification.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 145.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 145.5 Tm (Business Impact: Governance bypass and unauthorized AI spend.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 133.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 133.0 Tm (Severity / CVSS 4.0: High - 7.1) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 120.5 Tm (\(CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:H/VA:L/SC:N/SI:N/SA:N\)) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 108.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 108.0 Tm (CWE / OWASP: CWE-269, CWE-862 | OWASP API5:2023 / A01:2021) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 95.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 95.5 Tm (Remediation: Restricted POST /api/v1/tasks/*/approve and POST /api/v1/benchmarks to) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 83.0 Tm (.hasRole\("ADMIN"\) in SecurityConfig.java and guarded UI Approve/Reject actions in) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 70.5 Tm (App.tsx.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 58.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 58.0 Tm (Retest Result: Passed. Both live probes and MockMvc tests confirm HTTP 403 for) Tj ET
+BT /F1 7.5 Tf 0.45 0.50 0.58 rg 1 0 0 1 46 812.0 Tm (DevForge AI Enterprise Security Audit Report - 2026-12-05) Tj ET
+q 0.5 w 0.85 0.88 0.92 RG 46 34 m 549 34 l S Q
+BT /F1 8 Tf 0.45 0.50 0.58 rg 1 0 0 1 484.0 22 Tm (Page 4 of 10) Tj ET
+BT /F1 8 Tf 0.45 0.50 0.58 rg 1 0 0 1 46 22 Tm (CONFIDENTIAL - Internal Security Assessment) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 11 0 R >>
+endobj
+13 0 obj
+<< /Length 8887 >>
+stream
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 781.0 Tm (AUTHOR.) Tj ET
+BT /F2 10.5 Tf 0.10 0.16 0.28 rg 1 0 0 1 46.0 760.5 Tm (DF-SEC-004 - Disabled Users' Active JWTs Accepted Until Expiration) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 744.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 744.5 Tm (Description: JwtAuthFilter relied solely on HMAC signature verification and never) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 732.0 Tm (checked app_users.enabled or authoritative DB roles.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 719.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 719.5 Tm (Affected Component / Files: JwtAuthFilter.java:30-49.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 707.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 707.0 Tm (Root Cause: Stateless claim trust without user-status lookup.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 694.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 694.5 Tm (Safe Reproduction Evidence: Code inspection confirmed JwtAuthFilter set) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 682.0 Tm (SecurityContextHolder directly from JWT sub and role claims without calling) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 669.5 Tm (AppUserRepository.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 657.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 657.0 Tm (Attack Preconditions: Previously issued valid JWT belonging to a subsequently) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 644.5 Tm (disabled user \(up to 8h TTL\).) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 632.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 632.0 Tm (Technical Impact: Continued API access after administrative account suspension.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 619.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 619.5 Tm (Business Impact: Delayed containment of compromised credentials.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 607.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 607.0 Tm (Severity / CVSS 4.0: High - 7.1) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 594.5 Tm (\(CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N\)) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 582.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 582.0 Tm (CWE / OWASP: CWE-613, CWE-287 | OWASP API2:2023 / A07:2021) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 569.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 569.5 Tm (Remediation: Updated JwtAuthFilter to verify user != null && user.isEnabled\(\) and) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 557.0 Tm (valid {ADMIN, AUTHOR} role matching AppUserRepository, catching JwtException |) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 544.5 Tm (IllegalArgumentException.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 532.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 532.0 Tm (Retest Result: Passed. Verified in ApiSecurityAndNegativeTest: active JWT returns) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 519.5 Tm (200 when enabled and 401 immediately after disabling account.) Tj ET
+BT /F2 10.5 Tf 0.10 0.16 0.28 rg 1 0 0 1 46.0 499.0 Tm (DF-SEC-005 - SSRF & Maven Build-Policy Gaps \(GitUrlValidator & PomPolicyScanner\)) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 483.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 483.0 Tm (Description: GitUrlValidator silently ignored DNS resolution failures during) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 470.5 Tm (validate\(\), missed CGNAT \(100.64/10\), 0.0.0.0/8, 198.18/15, IPv6 ULA \(fc00::/7\), and) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 458.0 Tm (non-443 ports; PomPolicyScanner did not reject .mvn/maven.config, .mvn/wrapper,) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 445.5 Tm (.gitmodules, symlinks, or untrusted <repository> URLs in pom.xml.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 433.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 433.0 Tm (Affected Component / Files: GitUrlValidator.java:46-75,) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 420.5 Tm (RepoIngestionService.java:65-83, PomPolicyScanner.java:21-100.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 408.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 408.0 Tm (Root Cause: Incomplete IP blocklist, DNS failure fallthrough, and uninspected Maven) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 395.5 Tm (repository/config vectors.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 383.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 383.0 Tm (Safe Reproduction Evidence: Code inspection + new unit tests verifying) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 370.5 Tm (https://100.64.0.1/org/repo, https://[fc00::1]/org/repo, :8443, .mvn/maven.config,) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 358.0 Tm (and http://169.254.169.254/maven <repository> URLs.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 345.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 345.5 Tm (Attack Preconditions: Authenticated user submitting crafted Git URL or repository) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 333.0 Tm (ZIP/repo.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 320.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 320.5 Tm (Technical Impact: SSRF probing internal addresses during Git clone or) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 308.0 Tm (dependency:go-offline, and Maven config/extension tampering.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 295.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 295.5 Tm (Business Impact: Internal network discovery or untrusted build behavior during) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 283.0 Tm (dependency prep.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 270.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 270.5 Tm (Severity / CVSS 4.0: High - 7.2) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 258.0 Tm (\(CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:L/VI:L/VA:N/SC:H/SI:L/SA:N\)) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 245.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 245.5 Tm (CWE / OWASP: CWE-918, CWE-94 | OWASP A10:2021 / A08:2021) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 233.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 233.0 Tm (Remediation: Blocked extended private/CGNAT/ULA/IPv4-mapped IPv6 ranges and non-443) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 220.5 Tm (ports, added fail-closed validateHostResolvesPublic\(\) before live JGit clones,) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 208.0 Tm (disabled submodules, removed .git/hooks and blocked symlinks/submodules, added) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 195.5 Tm (.mvn/maven.config/.mvn/wrapper, dbf.setXIncludeAware\(false\), expanded) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 183.0 Tm (BLOCKED_PLUGINS, and validated pom.xml <repository> URLs. Note: HTTP redirect) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 170.5 Tm (following by JGit itself remains a residual risk if a malicious public server) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 158.0 Tm (returns HTTP 302 to an internal URL.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 145.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 145.5 Tm (Retest Result: Passed. All SSRF and PomPolicyScanner tests in UnitAndSecurityTest) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 133.0 Tm (passed.) Tj ET
+BT /F2 10.5 Tf 0.10 0.16 0.28 rg 1 0 0 1 46.0 112.5 Tm (DF-SEC-006 - Symlink Escape Risk in Workspace Copies, AI Writes & Export Downloads) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 96.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 96.5 Tm (Description: SolutionAgentService, ValidationService, RepoIngestionService, and) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 84.0 Tm (TaskController.zipResponse relied on lexical .normalize\(\) or stored file paths) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 71.5 Tm (without checking Files.isSymbolicLink or toRealPath\(\) parent/storage containment.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 59.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 59.0 Tm (Affected Component / Files: SolutionAgentService.java:124-129, 207-225,) Tj ET
+BT /F1 7.5 Tf 0.45 0.50 0.58 rg 1 0 0 1 46 812.0 Tm (DevForge AI Enterprise Security Audit Report - 2026-12-05) Tj ET
+q 0.5 w 0.85 0.88 0.92 RG 46 34 m 549 34 l S Q
+BT /F1 8 Tf 0.45 0.50 0.58 rg 1 0 0 1 484.0 22 Tm (Page 5 of 10) Tj ET
+BT /F1 8 Tf 0.45 0.50 0.58 rg 1 0 0 1 46 22 Tm (CONFIDENTIAL - Internal Security Assessment) Tj ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 13 0 R >>
+endobj
+15 0 obj
+<< /Length 9364 >>
+stream
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 781.0 Tm (ValidationService.java:213-220, RepoIngestionService.java:241-258,) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 768.5 Tm (TaskController.java:128-137.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 756.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 756.0 Tm (Root Cause: Missing symlink checks and missing storage-root verification on archive) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 743.5 Tm (downloads.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 731.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 731.0 Tm (Safe Reproduction Evidence: Static inspection showed lexical) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 718.5 Tm (normalize\(\).startsWith\(...\) checks only.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 706.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 706.0 Tm (Attack Preconditions: Untrusted repo containing symlinks \(combined with ingestion) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 693.5 Tm (before symlink rejection\) or manipulated DB export path.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 681.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 681.0 Tm (Technical Impact: Arbitrary file write/read outside workspace boundaries.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 668.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 668.5 Tm (Business Impact: Host/container integrity compromise.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 656.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 656.0 Tm (Severity / CVSS 4.0: High - 6.8) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 643.5 Tm (\(CVSS:4.0/AV:N/AC:H/AT:N/PR:L/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N\)) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 631.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 631.0 Tm (CWE / OWASP: CWE-59, CWE-22 | OWASP A01:2021) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 618.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 618.5 Tm (Remediation: Added symlink rejection on ingestion/fixture/workspace copies,) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 606.0 Tm (toRealPath\(\) parent containment checks before writing files, and storage.rootDir) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 593.5 Tm (toRealPath\(\) containment in TaskController.zipResponse.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 581.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 581.0 Tm (Retest Result: Passed. Compile & regression suites passed.) Tj ET
+BT /F2 10.5 Tf 0.10 0.16 0.28 rg 1 0 0 1 46.0 560.5 Tm (DF-SEC-007 - Missing Login Brute-Force Rate Limiting & Authentication Audit Trail) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 544.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 544.5 Tm (Description: POST /api/v1/auth/login accepted unlimited rapid failed attempts and) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 532.0 Tm (logged neither successful nor failed authentication events.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 519.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 519.5 Tm (Affected Component / Files: AuthController.java:30-42.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 507.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 507.0 Tm (Root Cause: No throttling state and no AuditService calls in AuthController.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 494.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 494.5 Tm (Safe Reproduction Evidence: Pre-fix probe sent 7 consecutive invalid logins and) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 482.0 Tm (received 401 on all 7 with 0 auth events in audit_events.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 469.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 469.5 Tm (Attack Preconditions: Network access to /api/v1/auth/login.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 457.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 457.0 Tm (Technical Impact: Unchecked credential stuffing/password guessing and blind spots in) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 444.5 Tm (incident forensics.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 432.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 432.0 Tm (Business Impact: Account compromise risk and audit compliance gap.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 419.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 419.5 Tm (Severity / CVSS 4.0: Medium - 5.3) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 407.0 Tm (\(CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N\)) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 394.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 394.5 Tm (CWE / OWASP: CWE-307, CWE-778 | OWASP A07:2021 / A09:2021) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 382.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 382.0 Tm (Remediation: Added per-\(username, ip\) 15-minute sliding-window limiter \(429 Too Many) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 369.5 Tm (Requests after 10 failures\) and log-sanitized AUTH_LOGIN_SUCCESS / AUTH_LOGIN_FAILED) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 357.0 Tm (/ AUTH_LOGIN_RATE_LIMITED AuditService recording.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 344.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 344.5 Tm (Retest Result: Passed. Live probe produced 10x401 then HTTP 429 plus verified) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 332.0 Tm (audit_events rows.) Tj ET
+BT /F2 10.5 Tf 0.10 0.16 0.28 rg 1 0 0 1 46.0 311.5 Tm (DF-SEC-008 - Missing HTTP Security Headers \(Nginx & Spring\) & Version Disclosure) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 295.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 295.5 Tm (Description: Nginx exposed Server: nginx/1.27.5 and omitted CSP, X-Frame-Options,) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 283.0 Tm (X-Content-Type-Options, Referrer-Policy, and Permissions-Policy; Spring Security) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 270.5 Tm (omitted CSP, Referrer-Policy, and Permissions-Policy.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 258.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 258.0 Tm (Affected Component / Files: frontend/nginx.conf:1-16, SecurityConfig.java:35-54.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 245.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 245.5 Tm (Root Cause: Default Nginx configuration and minimal Spring headers\(\) config.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 233.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 233.0 Tm (Safe Reproduction Evidence: Pre-fix HTTP response on :3000 returned Server:) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 220.5 Tm (nginx/1.27.5 and empty security headers.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 208.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 208.0 Tm (Attack Preconditions: Browser visiting frontend or API origin.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 195.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 195.5 Tm (Technical Impact: Increased clickjacking, MIME-sniffing, and XSS blast radius.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 183.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 183.0 Tm (Business Impact: Weak browser defense-in-depth.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 170.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 170.5 Tm (Severity / CVSS 4.0: Medium - 5.3) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 158.0 Tm (\(CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N\)) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 145.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 145.5 Tm (CWE / OWASP: CWE-693, CWE-200 | OWASP A05:2021) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 133.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 133.0 Tm (Remediation: Added server_tokens off;, CSP, X-Frame-Options: DENY,) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 120.5 Tm (X-Content-Type-Options: nosniff, Referrer-Policy, and Permissions-Policy to both) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 108.0 Tm (nginx.conf and SecurityConfig.java.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 95.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 95.5 Tm (Retest Result: Passed. Verified live on :3000 \(Server: nginx\) and :8080.) Tj ET
+BT /F2 10.5 Tf 0.10 0.16 0.28 rg 1 0 0 1 46.0 75.0 Tm (DF-SEC-009 - Missing Per-User Resource Ownership Boundaries) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 59.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 59.0 Tm (Description: repositories lacks an owner column \(V1__init_schema.sql:10-34\), and) Tj ET
+BT /F1 7.5 Tf 0.45 0.50 0.58 rg 1 0 0 1 46 812.0 Tm (DevForge AI Enterprise Security Audit Report - 2026-12-05) Tj ET
+q 0.5 w 0.85 0.88 0.92 RG 46 34 m 549 34 l S Q
+BT /F1 8 Tf 0.45 0.50 0.58 rg 1 0 0 1 484.0 22 Tm (Page 6 of 10) Tj ET
+BT /F1 8 Tf 0.45 0.50 0.58 rg 1 0 0 1 46 22 Tm (CONFIDENTIAL - Internal Security Assessment) Tj ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 15 0 R >>
+endobj
+17 0 obj
+<< /Length 9205 >>
+stream
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 781.0 Tm (RepositoryController, RunController, and TaskController allow any AUTHOR to access,) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 768.5 Tm (trigger runs on, or download /export/full \(solution patches + hidden tests\) for any) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 756.0 Tm (repository/task.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 743.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 743.5 Tm (Affected Component / Files: V1__init_schema.sql:10-34, RepositoryController.java,) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 731.0 Tm (RunController.java, TaskController.java.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 718.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 718.5 Tm (Root Cause: Platform implemented role checks \(ADMIN vs AUTHOR\) without per-resource) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 706.0 Tm (ownership checks.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 693.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 693.5 Tm (Safe Reproduction Evidence: Code inspection confirmed zero authentication.getName\(\)) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 681.0 Tm (ownership filters in GET/POST endpoints.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 668.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 668.5 Tm (Attack Preconditions: Multiple untrusted AUTHOR accounts sharing one instance.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 656.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 656.0 Tm (Technical Impact: Horizontal privilege escalation / BOLA between authors.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 643.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 643.5 Tm (Business Impact: Cross-team exposure of unpublished challenges and hidden tests.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 631.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 631.0 Tm (Severity / CVSS 4.0: Medium - 5.3) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 618.5 Tm (\(CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N\)) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 606.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 606.0 Tm (CWE / OWASP: CWE-639 | OWASP API1:2023) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 593.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 593.5 Tm (Remediation: Add V2__ownership.sql \(owner_username\) and restrict AUTHOR mutations +) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 581.0 Tm (/export/full to resource owner or ADMIN in next schema sprint \(left open) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 568.5 Tm (intentionally so shared team workflows are not disrupted\).) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 556.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 556.0 Tm (Retest Result: Open \(Roadmap\).) Tj ET
+BT /F2 10.5 Tf 0.10 0.16 0.28 rg 1 0 0 1 46.0 535.5 Tm (DF-SEC-010 - Unescaped JSON Concatenation & localClonePath Exposure) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 519.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 519.5 Tm (Description: ChallengePackageService constructed starting-repo.json and audit) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 507.0 Tm (details using raw string concatenation \(sourceUrl, taskId\), and RepositoryEntity) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 494.5 Tm (exposes internal filesystem path localClonePath in API JSON.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 482.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 482.0 Tm (Affected Component / Files: ChallengePackageService.java:180,216,243-244,) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 469.5 Tm (PipelineOrchestratorService.java:147, TaskController.java:99,) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 457.0 Tm (RepositoryEntity.java:27-28.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 444.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 444.5 Tm (Root Cause: Manual JSON string formatting instead of ObjectMapper; direct JPA entity) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 432.0 Tm (serialization.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 419.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 419.5 Tm (Safe Reproduction Evidence: Code inspection confirmed unescaped string) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 407.0 Tm (concatenation.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 394.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 394.5 Tm (Attack Preconditions: Special JSON characters in sourceUrl or inspection of) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 382.0 Tm (repository API payload.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 369.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 369.5 Tm (Technical Impact: JSON injection/corruption in metadata/audit payloads and minor) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 357.0 Tm (server path disclosure.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 344.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 344.5 Tm (Business Impact: Broken exported package parsing or server path leakage.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 332.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 332.0 Tm (Severity / CVSS 4.0: Medium - 4.3) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 319.5 Tm (\(CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N\)) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 307.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 307.0 Tm (CWE / OWASP: CWE-116, CWE-209 | OWASP A03:2021 / API3:2023) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 294.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 294.5 Tm (Remediation: Replaced all raw JSON string concatenations with) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 282.0 Tm (ObjectMapper.writeValueAsString. Deferred @JsonIgnore / DTO projection on) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 269.5 Tm (localClonePath to avoid breaking existing tooling/scripts expecting that field.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 257.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 257.0 Tm (Retest Result: Partially Remediated & Verified.) Tj ET
+BT /F2 10.5 Tf 0.10 0.16 0.28 rg 1 0 0 1 46.0 236.5 Tm (DF-SEC-011 - Over-Broad PostgreSQL Grants, Plaintext Local Transport & localStorage JWT) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 220.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 220.5 Tm (Description: PostgreSQL role devforge has DELETE and TRUNCATE privileges on) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 208.0 Tm (audit_events \(psql \\z\), Postgres runs with ssl=off, internal traffic uses HTTP, and) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 195.5 Tm (the React SPA stores the Bearer JWT in localStorage.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 183.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 183.0 Tm (Affected Component / Files: PostgreSQL grants \(devforge\),) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 170.5 Tm (frontend/src/App.tsx:60,147, docker-compose.yml.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 158.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 158.0 Tm (Root Cause: Single owner schema role and standard local HTTP/JWT SPA design.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 145.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 145.5 Tm (Safe Reproduction Evidence: psql inspection confirmed TRUNCATE/DELETE grants on) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 133.0 Tm (audit_events and pg_ssl=off.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 120.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 120.5 Tm (Attack Preconditions: SQL/app compromise \(audit tampering\), local network sniffing) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 108.0 Tm (\(non-loopback deployment\), or future XSS \(localStorage token theft\).) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 95.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 95.5 Tm (Technical Impact: Ability for app DB user to alter audit history; plaintext token) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 83.0 Tm (risk outside localhost.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 70.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 70.5 Tm (Business Impact: Audit integrity and credential exposure outside localhost.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 58.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 58.0 Tm (Severity / CVSS 4.0: Medium - 5.1) Tj ET
+BT /F1 7.5 Tf 0.45 0.50 0.58 rg 1 0 0 1 46 812.0 Tm (DevForge AI Enterprise Security Audit Report - 2026-12-05) Tj ET
+q 0.5 w 0.85 0.88 0.92 RG 46 34 m 549 34 l S Q
+BT /F1 8 Tf 0.45 0.50 0.58 rg 1 0 0 1 484.0 22 Tm (Page 7 of 10) Tj ET
+BT /F1 8 Tf 0.45 0.50 0.58 rg 1 0 0 1 46 22 Tm (CONFIDENTIAL - Internal Security Assessment) Tj ET
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 17 0 R >>
+endobj
+19 0 obj
+<< /Length 9253 >>
+stream
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 781.0 Tm (\(CVSS:4.0/AV:A/AC:H/AT:P/PR:N/UI:P/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N\)) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 768.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 768.5 Tm (CWE / OWASP: CWE-250, CWE-319, CWE-922 | OWASP A02:2021) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 756.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 756.0 Tm (Remediation: For staging/prod, separate Flyway migration owner from runtime app role) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 743.5 Tm (\(revoking TRUNCATE/DELETE on audit_events\), enable PostgreSQL SSL and Nginx HTTPS) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 731.0 Tm (TLS termination, and migrate JWT transport to HttpOnly; SameSite=Strict cookies.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 718.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 718.5 Tm (Retest Result: Open \(Deployment Hardening\).) Tj ET
+BT /F2 10.5 Tf 0.10 0.16 0.28 rg 1 0 0 1 46.0 698.0 Tm (DF-SEC-012 - Narrow 4-Phrase Prompt Sanitization & Unescaped Tag Attribute) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 682.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 682.0 Tm (Description: PromptSanitizer stripped only 4 literal phrases, only escaped exact) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 669.5 Tm (</UNTRUSTED_REPO_CONTENT>, and embedded label unescaped inside XML attributes.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 657.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 657.0 Tm (Affected Component / Files: PromptSanitizer.java:8-21.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 644.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 644.5 Tm (Root Cause: Minimal regex allow/deny sanitization.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 632.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 632.0 Tm (Safe Reproduction Evidence: Code inspection + new unit test verifying " / < / >) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 619.5 Tm (attribute breakout and opening <UNTRUSTED_REPO_CONTENT> injection.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 607.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 607.0 Tm (Attack Preconditions: Malicious repository files/filenames processed by LLM) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 594.5 Tm (task/solution agents.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 582.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 582.0 Tm (Technical Impact: Context delimiter escape inside LLM prompt \(downstream schemas,) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 569.5 Tm (affectedFiles checks, isProtectedPath, and FR-045 + Docker sandbox contain) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 557.0 Tm (downstream execution risk\).) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 544.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 544.5 Tm (Business Impact: Degraded task generation quality or wasted LLM budget.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 532.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 532.0 Tm (Severity / CVSS 4.0: Medium - 4.1) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 519.5 Tm (\(CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N\)) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 507.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 507.0 Tm (CWE / OWASP: CWE-74 | OWASP LLM01:2025) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 494.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 494.5 Tm (Remediation: Escaped attribute metacharacters \(&, ", <, >\), sanitized) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 482.0 Tm (opening/closing delimiters case-insensitively, and expanded injection directive) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 469.5 Tm (patterns.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 457.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 457.0 Tm (Retest Result: Passed. Verified in UnitAndSecurityTest.) Tj ET
+BT /F2 10.5 Tf 0.10 0.16 0.28 rg 1 0 0 1 46.0 436.5 Tm (DF-SEC-013 - 6 npm audit Advisories in Frontend devDependencies \(0 Prod CVEs\)) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 420.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 420.5 Tm (Description: npm audit flags 6 advisories \(tinypool <=2.1.1 Critical) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 408.0 Tm (GHSA-5gmw-xhrv-c9v3 / GHSA-85c8-ppgw-ccpr, @vitest/mocker Moderate, esbuild <=0.24.2) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 395.5 Tm (Moderate GHSA-67mh-4wv8-2f99, vite <=6.4.3, vite-node\), all strictly inside) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 383.0 Tm (devDependencies; npm audit --omit=dev shows 0 vulnerabilities.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 370.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 370.5 Tm (Affected Component / Files: frontend/package.json, frontend/package-lock.json.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 358.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 358.0 Tm (Root Cause: vitest@2.1.x / vite@6.0.x tooling pinned in devDependencies.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 345.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 345.5 Tm (Safe Reproduction Evidence: npm audit reported 6 dev advisories; npm audit) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 333.0 Tm (--omit=dev reported found 0 vulnerabilities.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 320.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 320.5 Tm (Attack Preconditions: Running local Vite dev server \(:5173\) against untrusted) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 308.0 Tm (browser tabs \(esbuild dev advisory\) or running vitest on untrusted code. Not present) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 295.5 Tm (in Nginx production container \(:3000\).) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 283.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 283.0 Tm (Technical Impact: Dev-server cross-origin request / test-runner gadget exposure.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 270.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 270.5 Tm (Business Impact: Developer workstation risk only.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 258.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 258.0 Tm (Severity / CVSS: Low \(dev-only tooling; no CVSS assigned to production container\).) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 245.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 245.5 Tm (CWE / OWASP: CWE-1321, CWE-346 | OWASP A06:2021) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 233.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 233.0 Tm (Remediation: Upgrade vitest and vite in a scheduled frontend tooling update \(npm) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 220.5 Tm (audit fix --force introduces major vitest@5.x breaking changes, so test) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 208.0 Tm (compatibility thoroughly\).) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 195.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 195.5 Tm (Retest Result: Open \(Roadmap\).) Tj ET
+BT /F2 10.5 Tf 0.10 0.16 0.28 rg 1 0 0 1 46.0 175.0 Tm (DF-SEC-014 - Pre-Release spring-ai:1.0.0-M6 & Default UserDetailsService Startup Warning) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 159.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 159.0 Tm (Description: orchestrator/pom.xml:22 pins milestone spring-ai:1.0.0-M6, and Spring) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 146.5 Tm (Boot logs a generated in-memory development password at startup) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 134.0 Tm (\(UserDetailsServiceAutoConfiguration\) because authentication uses AppUserRepository) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 121.5 Tm (+ JwtAuthFilter directly.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 109.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 109.0 Tm (Affected Component / Files: orchestrator/pom.xml:22, SecurityConfig.java.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 96.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 96.5 Tm (Remediation: Upgrade to Spring AI 1.0.0 GA when compatible and explicitly exclude) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 84.0 Tm (UserDetailsServiceAutoConfiguration or declare an explicit AuthenticationManager if) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 71.5 Tm (desired.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 59.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 59.0 Tm (Retest Result: Open \(Informational\).) Tj ET
+BT /F1 7.5 Tf 0.45 0.50 0.58 rg 1 0 0 1 46 812.0 Tm (DevForge AI Enterprise Security Audit Report - 2026-12-05) Tj ET
+q 0.5 w 0.85 0.88 0.92 RG 46 34 m 549 34 l S Q
+BT /F1 8 Tf 0.45 0.50 0.58 rg 1 0 0 1 484.0 22 Tm (Page 8 of 10) Tj ET
+BT /F1 8 Tf 0.45 0.50 0.58 rg 1 0 0 1 46 22 Tm (CONFIDENTIAL - Internal Security Assessment) Tj ET
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 19 0 R >>
+endobj
+21 0 obj
+<< /Length 7568 >>
+stream
+q 0.8 w 0.78 0.82 0.87 RG 46.0 787.0 m 549.0 787.0 l S Q
+BT /F2 12 Tf 0.02 0.35 0.58 rg 1 0 0 1 46.0 758.0 Tm (F. Security Strengths Verified) Tj ET
+q 0.9 w 0.02 0.45 0.72 RG 46.0 754.0 m 549.0 754.0 l S Q
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 733.0 Tm (1.) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 733.0 Tm (Docker Sandbox Containment \(DockerSandboxRunner\): Confirmed --network=none,) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 720.5 Tm (--read-only, --cap-drop=ALL, --security-opt=no-new-privileges:true, --user) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 708.0 Tm (10001:10001, --cpus=2, --memory=4g, --pids-limit=256, volume-subpath workspace) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 695.5 Tm (scoping, readonly .m2 cache during offline runs, forced timeout cleanup \(exit=124\),) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 683.0 Tm (and secret-free environment variables.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 670.5 Tm (2.) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 670.5 Tm (ZIP Extraction & Policy Gates \(SafeZipExtractor, PomPolicyScanner, LicenseDetector\):) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 658.0 Tm (Streaming entry-count \(10,000\), compressed \(100 MB\), and uncompressed \(200 MB\) caps) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 645.5 Tm (block zip bombs and zip-slip; XXE is disabled \(disallow-doctype-decl\); hostile) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 633.0 Tm (plugins and .mvn/ extensions/configs are blocked pre-build.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 620.5 Tm (3.) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 620.5 Tm (Secret Hygiene \(DotenvEnvironmentPostProcessor, ConfigurationValidator,) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 608.0 Tm (SecretRedactor\): Zero live credentials in tracked files; prod profile rejects) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 595.5 Tm (placeholder secrets; Bearer tokens and provider keys are redacted across logs and) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 583.0 Tm (errors; Gemini keys travel via header \(x-goog-api-key\) rather than query parameters.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 570.5 Tm (4.) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 570.5 Tm (SQL Injection Resistance: All repositories use Spring Data JPA / parameterized) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 558.0 Tm (queries \(@Query bind parameters / method derivation\); no string-concatenated SQL) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 545.5 Tm (exists in application code or psql queries.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 533.0 Tm (5.) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 533.0 Tm (Frontend Output Safety: React JSX auto-escapes rendered fields with zero) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 520.5 Tm (dangerouslySetInnerHTML, eval, or unvalidated href redirects.) Tj ET
+q 0.8 w 0.78 0.82 0.87 RG 46.0 510.0 m 549.0 510.0 l S Q
+BT /F2 12 Tf 0.02 0.35 0.58 rg 1 0 0 1 46.0 481.0 Tm (G. Remediation Roadmap) Tj ET
+q 0.9 w 0.02 0.45 0.72 RG 46.0 477.0 m 549.0 477.0 l S Q
+BT /F1 9.5 Tf 0.12 0.16 0.23 rg 1 0 0 1 46.0 456.0 Tm (See SECURITY_REMEDIATION_PLAN.md for the complete owner/validation table across Immediate,) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.23 rg 1 0 0 1 46.0 443.0 Tm (Short-Term, Medium-Term, and Long-Term horizons.) Tj ET
+q 0.8 w 0.78 0.82 0.87 RG 46.0 432.0 m 549.0 432.0 l S Q
+BT /F2 12 Tf 0.02 0.35 0.58 rg 1 0 0 1 46.0 403.0 Tm (H. Test Evidence) Tj ET
+q 0.9 w 0.02 0.45 0.72 RG 46.0 399.0 m 549.0 399.0 l S Q
+BT /F1 9.5 Tf 0.12 0.16 0.23 rg 1 0 0 1 46.0 378.0 Tm (Complete tool inventory, file inspection list, commands, scan dates, and pass/failure) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.23 rg 1 0 0 1 46.0 365.0 Tm (details are documented in SECURITY_TEST_EVIDENCE.md. Summary after final fixes:) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 352.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 352.0 Tm (Backend 4 targeted Maven suites: 33/33 passed \(0 failures, 0 skipped\)) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 339.5 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 339.5 Tm (Python worker pytest: 8/8 passed \(isolated writable copy with httpx\)) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 327.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 327.0 Tm (Frontend vitest & tsc: 3/3 passed, tsc exit 0, npm audit --omit=dev 0) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 314.5 Tm (vulnerabilities) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 302.0 Tm (*) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 302.0 Tm (Live Compose regression \(:3000, :8080, :8090, :5433\): Nginx & Spring security) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 289.5 Tm (headers verified, worker unauth 401 verified, AUTHOR 403 verified on /approve,) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 277.0 Tm (/benchmarks, DELETE /repositories, brute-force 429 + audit events verified, E2E Java) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 264.5 Tm (Maven & Python pytest sandbox executions verified, Windows PostgreSQL 18.7 \(:5432\)) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 252.0 Tm (preserved.) Tj ET
+q 0.8 w 0.78 0.82 0.87 RG 46.0 241.5 m 549.0 241.5 l S Q
+BT /F2 12 Tf 0.02 0.35 0.58 rg 1 0 0 1 46.0 212.5 Tm (I. Residual Risk) Tj ET
+q 0.9 w 0.02 0.45 0.72 RG 46.0 208.5 m 549.0 208.5 l S Q
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 187.5 Tm (1.) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 187.5 Tm (Docker Socket Proxy \(DF-SEC-002\): Raw /var/run/docker.sock remains mounted in) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 175.0 Tm (orchestrator until a socket proxy sidecar and rootless/gVisor runtime are deployed.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 162.5 Tm (2.) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 162.5 Tm (Author Multi-Tenancy \(DF-SEC-009\): AUTHOR accounts currently share visibility/access) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 150.0 Tm (to platform repositories/runs/tasks until owner_username schema ownership is) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 137.5 Tm (introduced.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 125.0 Tm (3.) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 125.0 Tm (Production Transport & Cookie Auth \(DF-SEC-011\): Local HTTP, Postgres ssl=off,) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 112.5 Tm (audit_events delete/truncate grants, and localStorage JWT storage require hardening) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 100.0 Tm (prior to non-localhost exposure.) Tj ET
+BT /F2 9.2 Tf 0.02 0.35 0.58 rg 1 0 0 1 50.0 87.5 Tm (4.) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 87.5 Tm (Unavailable Static/Container Scanners & JGit Redirects: Automated SAST/SCA/container) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 75.0 Tm (image CVEs \(trivy, semgrep, gitleaks, pip-audit, bandit, OWASP ZAP\) were not run due) Tj ET
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 62.5 Tm (to absent host binaries, and JGit HTTP redirect targets during live GitHub cloning) Tj ET
+BT /F1 7.5 Tf 0.45 0.50 0.58 rg 1 0 0 1 46 812.0 Tm (DevForge AI Enterprise Security Audit Report - 2026-12-05) Tj ET
+q 0.5 w 0.85 0.88 0.92 RG 46 34 m 549 34 l S Q
+BT /F1 8 Tf 0.45 0.50 0.58 rg 1 0 0 1 484.0 22 Tm (Page 9 of 10) Tj ET
+BT /F1 8 Tf 0.45 0.50 0.58 rg 1 0 0 1 46 22 Tm (CONFIDENTIAL - Internal Security Assessment) Tj ET
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 21 0 R >>
+endobj
+23 0 obj
+<< /Length 1630 >>
+stream
+BT /F1 9.2 Tf 0.12 0.16 0.23 rg 1 0 0 1 64.0 781.0 Tm (are not re-validated mid-handshake.) Tj ET
+q 0.8 w 0.78 0.82 0.87 RG 46.0 770.5 m 549.0 770.5 l S Q
+BT /F2 12 Tf 0.02 0.35 0.58 rg 1 0 0 1 46.0 741.5 Tm (J. Final Security Assessment) Tj ET
+q 0.9 w 0.02 0.45 0.72 RG 46.0 737.5 m 549.0 737.5 l S Q
+BT /F1 9.5 Tf 0.12 0.16 0.23 rg 1 0 0 1 46.0 716.5 Tm (Classification: Suitable for controlled local development and internal staging review) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.23 rg 1 0 0 1 46.0 703.5 Tm (\(following the remediations implemented and verified in this audit\).) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.23 rg 1 0 0 1 46.0 686.5 Tm (DevForge AI is not yet ready for public/internet-facing or untrusted multi-tenant production) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.23 rg 1 0 0 1 46.0 673.5 Tm (deployment until DF-SEC-002 \(Docker socket proxy + runtime isolation\), DF-SEC-009 \(per-user) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.23 rg 1 0 0 1 46.0 660.5 Tm (ownership enforcement\), DF-SEC-011 \(TLS termination, Postgres SSL/least-privilege audit) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.23 rg 1 0 0 1 46.0 647.5 Tm (grants, and HttpOnly cookie sessions\), and automated container/SAST CI scanning) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.23 rg 1 0 0 1 46.0 634.5 Tm (\(trivy/semgrep/pip-audit\) are completed.) Tj ET
+BT /F1 7.5 Tf 0.45 0.50 0.58 rg 1 0 0 1 46 812.0 Tm (DevForge AI Enterprise Security Audit Report - 2026-12-05) Tj ET
+q 0.5 w 0.85 0.88 0.92 RG 46 34 m 549 34 l S Q
+BT /F1 8 Tf 0.45 0.50 0.58 rg 1 0 0 1 484.0 22 Tm (Page 10 of 10) Tj ET
+BT /F1 8 Tf 0.45 0.50 0.58 rg 1 0 0 1 46 22 Tm (CONFIDENTIAL - Internal Security Assessment) Tj ET
+endstream
+endobj
+24 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 23 0 R >>
+endobj
+25 0 obj
+<< /Type /Catalog /Pages 4 0 R >>
+endobj
+xref
+0 26
+0000000000 65535 f 
+0000000015 00000 n 
+0000000112 00000 n 
+0000000214 00000 n 
+0000000309 00000 n 
+0000000429 00000 n 
+0000007309 00000 n 
+0000007455 00000 n 
+0000017150 00000 n 
+0000017296 00000 n 
+0000027885 00000 n 
+0000028032 00000 n 
+0000037292 00000 n 
+0000037440 00000 n 
+0000046380 00000 n 
+0000046528 00000 n 
+0000055945 00000 n 
+0000056093 00000 n 
+0000065351 00000 n 
+0000065499 00000 n 
+0000074805 00000 n 
+0000074953 00000 n 
+0000082574 00000 n 
+0000082722 00000 n 
+0000084405 00000 n 
+0000084553 00000 n 
+trailer
+<< /Size 26 /Root 25 0 R >>
+startxref
+84603
+%%EOF

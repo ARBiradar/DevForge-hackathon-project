@@ -1,0 +1,21 @@
+# Strict Production Profile: requires explicit environment credentials without default passwords or local fixture access.
+spring:
+  datasource:
+    url: ${DEVFORGE_DB_URL}
+    username: ${DEVFORGE_DB_USER}
+    password: ${DEVFORGE_DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+  flyway:
+    user: ${DEVFORGE_FLYWAY_USER:${DEVFORGE_DB_USER}}
+    password: ${DEVFORGE_FLYWAY_PASSWORD:${DEVFORGE_DB_PASSWORD}}
+
+devforge:
+  security:
+    jwt-secret: ${DEVFORGE_JWT_SECRET}
+    admin-password: ${DEVFORGE_ADMIN_PASSWORD}
+    author-password: ${DEVFORGE_AUTHOR_PASSWORD}
+    cors-allowed-origins: ${DEVFORGE_CORS_ALLOWED_ORIGINS:http://localhost:3000}
+  git:
+    allow-local-fixtures: ${DEVFORGE_ALLOW_LOCAL_FIXTURES:false}
+  sandbox:
+    mode: ${DEVFORGE_SANDBOX_MODE:docker}

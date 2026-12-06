@@ -1,0 +1,209 @@
+services:
+  tls-init:
+    image: alpine:3.20
+    command:
+      - sh
+      - -c
+      - |
+        set -e
+        if [ ! -f /certs/ca.crt ] || [ ! -f /certs/postgres.crt ] || [ ! -f /certs/nginx.crt ]; then
+          apk add --no-cache openssl >/dev/null
+          openssl genrsa -out /certs/ca.key 2048
+          openssl req -x509 -new -nodes -key /certs/ca.key -sha256 -days 365 -subj "/CN=DevForge-Local-CA" -out /certs/ca.crt
+          openssl genrsa -out /certs/postgres.key 2048
+          openssl req -new -key /certs/postgres.key -subj "/CN=postgres" -out /tmp/pg.csr
+          printf "subjectAltName=DNS:postgres,DNS:localhost,IP:127.0.0.1\nextendedKeyUsage=serverAuth\n" > /tmp/pg.ext
+          openssl x509 -req -in /tmp/pg.csr -CA /certs/ca.crt -CAkey /certs/ca.key -CAcreateserial -out /certs/postgres.crt -days 365 -sha256 -extfile /tmp/pg.ext
+          openssl genrsa -out /certs/nginx.key 2048
+          openssl req -new -key /certs/nginx.key -subj "/CN=localhost" -out /tmp/ng.csr
+          printf "subjectAltName=DNS:localhost,DNS:frontend,IP:127.0.0.1\nextendedKeyUsage=serverAuth\n" > /tmp/ng.ext
+          openssl x509 -req -in /tmp/ng.csr -CA /certs/ca.crt -CAkey /certs/ca.key -CAcreateserial -out /certs/nginx.crt -days 365 -sha256 -extfile /tmp/ng.ext
+        fi
+        chown 70:70 /certs/postgres.key /certs/postgres.crt
+        chmod 600 /certs/postgres.key /certs/ca.key
+        chmod 644 /certs/ca.crt /certs/postgres.crt /certs/nginx.crt
+        chmod 640 /certs/nginx.key
+    volumes:
+      - devforge_tls:/certs
+    restart: "no"
+
+  postgres:
+    image: postgres:16.4-alpine
+    depends_on:
+      tls-init:
+        condition: service_completed_successfully
+    command:
+      - postgres
+      - -c
+      - ssl=on
+      - -c
+      - ssl_cert_file=/etc/devforge-tls/postgres.crt
+      - -c
+      - ssl_key_file=/etc/devforge-tls/postgres.key
+      - -c
+      - ssl_ca_file=/etc/devforge-tls/ca.crt
+    environment:
+      POSTGRES_DB: ${DEVFORGE_DB_NAME:-devforge}
+      POSTGRES_USER: ${DEVFORGE_DB_USER:-devforge}
+      POSTGRES_PASSWORD: ${DEVFORGE_DB_PASSWORD:-root}
+    ports:
+      - "5433:5432"
+    volumes:
+      - devforge_pgdata:/var/lib/postgresql/data
+      - devforge_tls:/etc/devforge-tls:ro
+      - ./postgres-config/01-least-privilege.sql:/docker-entrypoint-initdb.d/01-least-privilege.sql:ro
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U ${DEVFORGE_DB_USER:-devforge} -d ${DEVFORGE_DB_NAME:-devforge}" ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  db-role-init:
+    image: postgres:16.4-alpine
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PGPASSWORD: ${DEVFORGE_DB_PASSWORD:-root}
+      APP_PASS: ${DEVFORGE_DB_APP_PASSWORD:-devforge_app_secret_change_in_prod}
+    command:
+      - sh
+      - -c
+      - |
+        psql -h postgres -U ${DEVFORGE_DB_USER:-devforge} -d ${DEVFORGE_DB_NAME:-devforge} -v ON_ERROR_STOP=1 -f /sql/01-least-privilege.sql
+        psql -h postgres -U ${DEVFORGE_DB_USER:-devforge} -d ${DEVFORGE_DB_NAME:-devforge} -v ON_ERROR_STOP=1 -c "ALTER ROLE devforge_app WITH PASSWORD '$${APP_PASS}';"
+    volumes:
+      - ./postgres-config:/sql:ro
+    restart: "no"
+
+  python-worker:
+    build:
+      context: ./python-worker
+    ports:
+      - "127.0.0.1:8090:8090"
+    environment:
+      DEVFORGE_WORKSPACES_ROOT: /data/workspaces
+      DEVFORGE_WORKER_SECRET: ${DEVFORGE_WORKER_SECRET:-devforge-internal-worker-token-change-in-prod}
+    volumes:
+      - devforge_workspaces:/data/workspaces
+    healthcheck:
+      test: [ "CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8090/health')" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  volume-init:
+    image: alpine:3.20
+    command: [ "sh", "-c", "mkdir -p /data/artifacts /data/workspaces /data/m2-cache && chown -R 10001:10001 /data/artifacts /data/workspaces" ]
+    volumes:
+      - devforge_artifacts:/data/artifacts
+      - devforge_workspaces:/data/workspaces
+      - devforge_m2_cache:/data/m2-cache
+    restart: "no"
+
+  docker-proxy:
+    build:
+      context: ./docker-socket-proxy
+    environment:
+      DEVFORGE_ALLOWED_IMAGES: ${DEVFORGE_JAVA_SANDBOX_IMAGE:-devforge-sandbox-java21:1.0.0},${DEVFORGE_PYTHON_SANDBOX_IMAGE:-devforge-sandbox-python312:1.0.0}
+      DEVFORGE_ALLOWED_VOLUMES: ${DEVFORGE_DOCKER_WORKSPACES_VOLUME:-devforgeai_devforge_workspaces},${DEVFORGE_DOCKER_M2_VOLUME:-devforgeai_devforge_m2_cache},devforge_workspaces,devforge_m2_cache
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks:
+      - docker_proxy_net
+    restart: unless-stopped
+
+  orchestrator:
+    build:
+      context: ./orchestrator
+    depends_on:
+      postgres:
+        condition: service_healthy
+      db-role-init:
+        condition: service_completed_successfully
+      volume-init:
+        condition: service_completed_successfully
+      docker-proxy:
+        condition: service_started
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-}
+      DOCKER_HOST: tcp://docker-proxy:2375
+      DEVFORGE_DB_URL: jdbc:postgresql://postgres:5432/${DEVFORGE_DB_NAME:-devforge}?sslmode=verify-full&sslrootcert=/etc/devforge-tls/ca.crt
+      DEVFORGE_DB_USER: ${DEVFORGE_DB_APP_USER:-devforge_app}
+      DEVFORGE_DB_PASSWORD: ${DEVFORGE_DB_APP_PASSWORD:-devforge_app_secret_change_in_prod}
+      DEVFORGE_FLYWAY_USER: ${DEVFORGE_DB_USER:-devforge}
+      DEVFORGE_FLYWAY_PASSWORD: ${DEVFORGE_DB_PASSWORD:-root}
+      DEVFORGE_COOKIE_SECURE: ${DEVFORGE_COOKIE_SECURE:-false}
+      DEVFORGE_DB_POOL_MAX: ${DEVFORGE_DB_POOL_MAX:-10}
+      DEVFORGE_DB_POOL_MIN_IDLE: ${DEVFORGE_DB_POOL_MIN_IDLE:-2}
+      DEVFORGE_DB_CONN_TIMEOUT_MS: ${DEVFORGE_DB_CONN_TIMEOUT_MS:-30000}
+      DEVFORGE_JWT_SECRET: ${DEVFORGE_JWT_SECRET:-change-this-32-char-secret-for-production-use!}
+      DEVFORGE_JWT_TTL_SECONDS: ${DEVFORGE_JWT_TTL_SECONDS:-28800}
+      DEVFORGE_ADMIN_USER: ${DEVFORGE_ADMIN_USER:-admin}
+      DEVFORGE_ADMIN_PASSWORD: ${DEVFORGE_ADMIN_PASSWORD:-Admin@123}
+      DEVFORGE_AUTHOR_USER: ${DEVFORGE_AUTHOR_USER:-author}
+      DEVFORGE_AUTHOR_PASSWORD: ${DEVFORGE_AUTHOR_PASSWORD:-Author@123}
+      DEVFORGE_SYNC_SEED_PASSWORDS: ${DEVFORGE_SYNC_SEED_PASSWORDS:-false}
+      DEVFORGE_CORS_ALLOWED_ORIGINS: ${DEVFORGE_CORS_ALLOWED_ORIGINS:-http://localhost:3000,https://localhost:3443,http://127.0.0.1:3000,https://127.0.0.1:3443,http://localhost:5173,http://127.0.0.1:5173}
+      AI_PROVIDER: ${AI_PROVIDER:-xai}
+      DEVFORGE_ALLOWED_PROVIDERS: ${DEVFORGE_ALLOWED_PROVIDERS:-xai,gemini,mock}
+      XAI_BASE_URL: ${XAI_BASE_URL:-https://api.x.ai/v1}
+      XAI_API_KEY: ${XAI_API_KEY:-}
+      XAI_MODEL: ${XAI_MODEL:-}
+      DEVFORGE_LLM_MODEL: ${DEVFORGE_LLM_MODEL:-}
+      DEVFORGE_LLM_TIMEOUT_SECONDS: ${DEVFORGE_LLM_TIMEOUT_SECONDS:-60}
+      DEVFORGE_GEMINI_BASE_URL: ${DEVFORGE_GEMINI_BASE_URL:-https://generativelanguage.googleapis.com}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+      DEVFORGE_GIT_CLONE_TIMEOUT_SECONDS: ${DEVFORGE_GIT_CLONE_TIMEOUT_SECONDS:-60}
+      DEVFORGE_ALLOW_LOCAL_FIXTURES: ${DEVFORGE_ALLOW_LOCAL_FIXTURES:-false}
+      DEVFORGE_SANDBOX_MODE: ${DEVFORGE_SANDBOX_MODE:-docker}
+      DEVFORGE_SANDBOX_RUNTIME: ${DEVFORGE_SANDBOX_RUNTIME:-}
+      DEVFORGE_JAVA_SANDBOX_IMAGE: ${DEVFORGE_JAVA_SANDBOX_IMAGE:-devforge-sandbox-java21:1.0.0}
+      DEVFORGE_PYTHON_SANDBOX_IMAGE: ${DEVFORGE_PYTHON_SANDBOX_IMAGE:-devforge-sandbox-python312:1.0.0}
+      DEVFORGE_SANDBOX_TIMEOUT_SECONDS: ${DEVFORGE_SANDBOX_TIMEOUT_SECONDS:-600}
+      DEVFORGE_ENFORCE_WORKSPACE_CONFINEMENT: ${DEVFORGE_ENFORCE_WORKSPACE_CONFINEMENT:-true}
+      DEVFORGE_PYTHON_WORKER_URL: http://python-worker:8090
+      DEVFORGE_PYTHON_WORKER_TIMEOUT_SECONDS: ${DEVFORGE_PYTHON_WORKER_TIMEOUT_SECONDS:-60}
+      DEVFORGE_WORKER_SECRET: ${DEVFORGE_WORKER_SECRET:-devforge-internal-worker-token-change-in-prod}
+      DEVFORGE_STORAGE_DIR: /data/artifacts
+      DEVFORGE_WORKSPACES_DIR: /data/workspaces
+      DEVFORGE_MAVEN_CACHE_DIR: /data/m2-cache
+      DEVFORGE_DOCKER_WORKSPACES_VOLUME: ${DEVFORGE_DOCKER_WORKSPACES_VOLUME:-devforgeai_devforge_workspaces}
+      DEVFORGE_DOCKER_M2_VOLUME: ${DEVFORGE_DOCKER_M2_VOLUME:-devforgeai_devforge_m2_cache}
+      DEVFORGE_FIXTURES_ROOT: /fixtures
+    ports:
+      - "8080:8080"
+    volumes:
+      - devforge_artifacts:/data/artifacts
+      - devforge_workspaces:/data/workspaces
+      - devforge_m2_cache:/data/m2-cache
+      - ./fixtures:/fixtures:ro
+      - devforge_tls:/etc/devforge-tls:ro
+    networks:
+      - default
+      - docker_proxy_net
+
+  frontend:
+    build:
+      context: ./frontend
+    depends_on:
+      - orchestrator
+      - tls-init
+    volumes:
+      - devforge_tls:/etc/nginx/certs:ro
+    ports:
+      - "3000:80"
+      - "3443:443"
+
+networks:
+  default:
+  docker_proxy_net:
+    internal: true
+
+volumes:
+  devforge_pgdata:
+  devforge_artifacts:
+  devforge_workspaces:
+  devforge_m2_cache:
+  devforge_tls:
