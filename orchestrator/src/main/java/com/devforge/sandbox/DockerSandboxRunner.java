@@ -135,7 +135,7 @@ public class DockerSandboxRunner implements SandboxRunner {
         args.add("--memory=" + properties.getSandbox().getMemoryLimit());
         args.add("--pids-limit=" + properties.getSandbox().getPidsLimit());
         args.add("--tmpfs");
-        args.add("/tmp:rw,nosuid,nodev,size=1g");
+        args.add("/tmp:rw,exec,nosuid,nodev,size=1g");
         args.add("--network=" + (cmd.networkEnabled() ? "bridge" : "none"));
         args.add(workspaceMountFlag);
         args.add(workspaceMountSpec);
