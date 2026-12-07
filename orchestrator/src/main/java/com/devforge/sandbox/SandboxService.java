@@ -42,6 +42,10 @@ public class SandboxService {
         boolean dockerMode = isDockerMode();
         List<String> cmd = new ArrayList<>();
         cmd.add(resolveMavenExecutable());
+        if (!java.nio.file.Files.isRegularFile(workspaceDir.resolve("pom.xml")) && java.nio.file.Files.isRegularFile(workspaceDir.resolve("backend/pom.xml"))) {
+            cmd.add("-f");
+            cmd.add("backend/pom.xml");
+        }
         cmd.add("-B");
         cmd.add("-o");
         cmd.add("test");
@@ -67,15 +71,20 @@ public class SandboxService {
             return runMavenTestOffline(workspaceDir, timeoutSeconds, null);
         }
         ensureMavenCacheWritable();
-        List<String> cmd = List.of(
-                resolveMavenExecutable(),
+        List<String> cmd = new ArrayList<>();
+        cmd.add(resolveMavenExecutable());
+        if (!java.nio.file.Files.isRegularFile(workspaceDir.resolve("pom.xml")) && java.nio.file.Files.isRegularFile(workspaceDir.resolve("backend/pom.xml"))) {
+            cmd.add("-f");
+            cmd.add("backend/pom.xml");
+        }
+        cmd.addAll(List.of(
                 "-B",
                 "dependency:go-offline",
                 "test-compile",
                 "surefire:test",
                 "-Dgroups=__devforge_warmup__",
                 "-DfailIfNoTests=false"
-        );
+        ));
         Map<String, String> env = isDockerMode() ? Map.of() : resolveJavaHomeEnv();
         return activeRunner().execute(new SandboxCommand(
                 cmd, workspaceDir, true, timeoutSeconds, properties.getSandbox().getJavaImage(), env

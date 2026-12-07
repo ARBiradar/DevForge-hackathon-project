@@ -46,7 +46,7 @@ public class PomPolicyScanner {
     public record PomScanResult(boolean allowed, String javaVersion, String springBootVersion, List<String> violations) {}
 
     public PomScanResult scan(Path repoRoot) {
-        Path pom = repoRoot.resolve("pom.xml");
+        Path pom = Files.isRegularFile(repoRoot.resolve("pom.xml")) ? repoRoot.resolve("pom.xml") : repoRoot.resolve("backend/pom.xml");
         if (!Files.isRegularFile(pom)) {
             return new PomScanResult(false, null, null, List.of("Missing pom.xml"));
         }

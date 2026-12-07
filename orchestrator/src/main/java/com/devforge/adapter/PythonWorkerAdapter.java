@@ -60,7 +60,7 @@ public class PythonWorkerAdapter implements LanguageAdapter {
 
     @Override
     public boolean supports(Path repoRoot) {
-        if (Files.isRegularFile(repoRoot.resolve("pom.xml"))) {
+        if (Files.isRegularFile(repoRoot.resolve("pom.xml")) || Files.isRegularFile(repoRoot.resolve("backend/pom.xml"))) {
             return false;
         }
         if (Files.isRegularFile(repoRoot.resolve("pyproject.toml")) || Files.isRegularFile(repoRoot.resolve("requirements.txt"))) {

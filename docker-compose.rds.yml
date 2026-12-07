@@ -1,0 +1,45 @@
+services:
+  postgres:
+    profiles:
+      - local-db
+
+  db-role-init:
+    profiles:
+      - local-db
+
+  rds-role-init:
+    image: postgres:16.4-alpine
+    environment:
+      PGHOST: ${DEVFORGE_RDS_HOST:?Set DEVFORGE_RDS_HOST to the RDS endpoint hostname}
+      PGPORT: ${DEVFORGE_RDS_PORT:-5432}
+      PGDATABASE: ${DEVFORGE_DB_NAME:-devforge}
+      PGUSER: ${DEVFORGE_DB_USER:?Set DEVFORGE_DB_USER to the RDS migration user}
+      PGPASSWORD: ${DEVFORGE_DB_PASSWORD:?Set DEVFORGE_DB_PASSWORD}
+      PGSSLMODE: verify-full
+      PGSSLROOTCERT: /etc/rds-ca/global-bundle.pem
+      APP_USER: ${DEVFORGE_DB_APP_USER:-devforge_app}
+      APP_PASS: ${DEVFORGE_DB_APP_PASSWORD:?Set DEVFORGE_DB_APP_PASSWORD}
+    command:
+      - sh
+      - -ec
+      - |
+        psql -v ON_ERROR_STOP=1 \
+          -v app_user="$${APP_USER}" \
+          -v app_pass="$${APP_PASS}" \
+          -f /sql/rds-role-init.sql
+    volumes:
+      - ./postgres-config/rds-role-init.sql:/sql/rds-role-init.sql:ro
+      - ${DEVFORGE_RDS_CA_PATH:-./rds-ca/global-bundle.pem}:/etc/rds-ca/global-bundle.pem:ro
+    restart: "no"
+
+  orchestrator:
+    depends_on:
+      postgres: !reset null
+      db-role-init: !reset null
+      rds-role-init:
+        condition: service_completed_successfully
+    environment:
+      DEVFORGE_DB_URL: ${DEVFORGE_DB_URL:?Set DEVFORGE_DB_URL to the RDS JDBC URL}
+    volumes:
+      - ${DEVFORGE_RDS_CA_PATH:-./rds-ca/global-bundle.pem}:/etc/rds-ca/global-bundle.pem:ro
+

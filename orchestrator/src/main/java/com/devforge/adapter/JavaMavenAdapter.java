@@ -56,7 +56,7 @@ public class JavaMavenAdapter implements LanguageAdapter {
 
     @Override
     public boolean supports(Path repoRoot) {
-        return Files.isRegularFile(repoRoot.resolve("pom.xml"));
+        return Files.isRegularFile(repoRoot.resolve("pom.xml")) || Files.isRegularFile(repoRoot.resolve("backend/pom.xml"));
     }
 
     @Override
@@ -67,7 +67,8 @@ public class JavaMavenAdapter implements LanguageAdapter {
         }
         List<String> deps = new ArrayList<>();
         try {
-            String content = Files.readString(repoRoot.resolve("pom.xml"));
+            Path pomFile = Files.isRegularFile(repoRoot.resolve("pom.xml")) ? repoRoot.resolve("pom.xml") : repoRoot.resolve("backend/pom.xml");
+            String content = Files.readString(pomFile);
             if (content.contains("spring-boot-starter-web")) deps.add("spring-boot-starter-web");
             if (content.contains("spring-boot-starter-data-jpa")) deps.add("spring-boot-starter-data-jpa");
             if (content.contains("spring-boot-starter-validation")) deps.add("spring-boot-starter-validation");
